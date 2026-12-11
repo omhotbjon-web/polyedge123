@@ -1,0 +1,54 @@
+name: paper-tests
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '*/30 * * * *'
+concurrency:
+  group: paper-tests
+  cancel-in-progress: false
+permissions:
+  contents: write
+  actions: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+          cache-dependency-path: 'vm/requirements.txt'
+      - name: install
+        run: pip install -r vm/requirements.txt
+      - name: restore data cache
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            data
+            !data/replay
+          key: data-${{ github.run_id }}
+          restore-keys: data-
+      - name: prepare
+        run: |
+          sudo mkdir -p /home/user && sudo ln -sfn "$GITHUB_WORKSPACE" /home/user/polyedge
+          mkdir -p data/rw_snap data/replay paper dash real docs vm
+          ls data/rw_snap/*.pkl >/dev/null 2>&1 || tar xzf bootstrap/bootstrap.tgz
+      - name: run tests
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash vm/actions_run.sh
+      - name: prune snapshots
+        if: always()
+        run: ls data/rw_snap/*.pkl 2>/dev/null | sort | head -n -48 | xargs -r rm -f
+      - name: save data cache
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            data
+            !data/replay
+          key: data-${{ github.run_id }}
