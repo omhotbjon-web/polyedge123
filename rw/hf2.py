@@ -12,7 +12,7 @@ import hf as H
 import websocket
 
 H.ST = H.B + 'hf2_state.json'
-H.PF = {k: H.PF[k] for k in ('v5safe', 'v12', 'v12safe', 'v13', 'v13safe', 'v13mg', 'v13cap', 'v13c1', 'v14rot1', 'v16', 'v16g1')}
+H.PF = {k: H.PF[k] for k in ('v5safe', 'v12', 'v12safe', 'v13', 'v13safe', 'v13mg', 'v13cap', 'v13c1', 'v14rot1', 'v16', 'v16g1', 'v17')}
 POLL = 2
 MAXDT = 10
 H.POLL = POLL

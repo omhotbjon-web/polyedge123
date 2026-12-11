@@ -1,4 +1,4 @@
-"""Reward v14 rotation selector: every day re-pick the reward markets from the last 7 days of 1-min replay (v13 kernel, rule base, daily windows) with score mix = (mean reward + min(0, mean inventory P&L at bid)) / cap, greedy within $1000 (first $200 flagged in200). Markets where the live hf2 simulator shows an inventory loss worse than 3% of cap in any portfolio are excluded. Writes reward_v14rot_state.json (all), reward_v14rot1_state.json (same set, used with cap 1xN in hf) and reward_v14rotsafe_state.json (share <= 0.5). Backtest: rw/v14_analyze.log (daily_mix7). python3 rw/select_v14.py [--loop]"""
+"""Reward v14 rotation selector: every day re-pick the reward markets from the last 7 days of 1-min replay (v13 kernel, rule base, daily windows) with score mix = (mean reward + min(0, mean inventory P&L at bid)) / cap, greedy within $1000 (first $200 flagged in200). Markets where the live hf2 simulator shows an inventory loss worse than 3% of cap in any portfolio are excluded. Writes reward_v14rot_state.json (all), reward_v14rot1_state.json (same set, used with cap 1xN in hf) and reward_v14rotsafe_state.json (share <= 0.5). Backtest: rw/v14_analyze.log (daily_mix7). Also writes v17 (Dec 11 evening): same selection but the 7-day inventory term includes an extra adverse cost of 3 c per filled share, and markets with competitiveness mc <= 0 are skipped. python3 rw/select_v14.py [--loop]"""
 import sys, json, time, os, subprocess, datetime
 sys.path.insert(0, '/home/user/polyedge/rw')
 import v14_rot as V
@@ -74,7 +74,7 @@ def hf2_bad():
         return set()
 
 
-def select(R, meta, bad, safe=False):
+def select(R, meta, bad, safe=False, X=0.0):
     R = R[R.rule == 'base']
     if len(R) == 0: return []
     last = R.day.max()
@@ -83,7 +83,8 @@ def select(R, meta, bad, safe=False):
     for cid, g in R.groupby('cid'):
         if len(g) < 3 or cid in bad: continue
         if safe and g.share.iloc[0] > 0.5: continue
-        rew_m = float(g.rew.mean()); inv_m = float(g.inv_bid.mean()); cap = float(g.cap.iloc[0])
+        if X > 0 and not (meta[cid].get('mc') or 0) > 0: continue
+        rew_m = float(g.rew.mean()); inv_m = float((g.inv_bid - X * g.fills * g.N).mean()); cap = float(g.cap.iloc[0])
         score = (rew_m + min(0, inv_m)) / cap
         if score > 0:
             cand.append(dict(cid=cid, q=meta[cid]['q'], N=float(g.N.iloc[0]), cap=cap, score_pct=100 * score, rew_day=rew_m,
@@ -116,6 +117,8 @@ def main_once():
     write('v14rot', lst, meta); write('v14rot1', lst, meta)
     lst_safe = select(R, meta, bad, safe=True)
     write('v14rotsafe', lst_safe, meta)
+    lst17 = select(R, meta, bad, X=0.03)
+    write('v17', lst17, meta)
     try: v12 = set(json.load(open(B + 'reward_v12_state.json'))['mk'])
     except Exception: v12 = set()
     by = {x['cid']: x for x in lst}
@@ -130,12 +133,24 @@ def main_once():
               f"rew={'%.2f' % x['rew_day'] if x else 'n/a'} inv={'%.2f' % x['inv_day'] if x else 'n/a'} hf2bad={'yes' if row['bad'] else 'no'}")
     ov = len(v12 & set(by))
     print(f"v14rot count {len(lst)} total cap {sum(x['cap'] for x in lst):.1f} | v14rotsafe count {len(lst_safe)} | overlap with v12 {ov} | "
-          f"v12 dropped {len(v12) - ov} | new added {len(by) - ov} | hf2 bad {len(bad)}")
-    json.dump({'at': time.time(), 'v14rot': lst, 'v14rotsafe': lst_safe, 'v12_compare': cmp_, 'bad': sorted(bad)}, open(B + 'select_v14.json', 'w'))
+          f"v12 dropped {len(v12) - ov} | new added {len(by) - ov} | hf2 bad {len(bad)} | v17 count {len(lst17)} cap {sum(x['cap'] for x in lst17):.1f}")
+    json.dump({'at': time.time(), 'v14rot': lst, 'v14rotsafe': lst_safe, 'v17': lst17, 'v12_compare': cmp_, 'bad': sorted(bad)}, open(B + 'select_v14.json', 'w'))
+
+
+def main_v17_only():
+    R, meta = build()
+    bad = hf2_bad()
+    lst17 = select(R, meta, bad, X=0.03)
+    write('v17', lst17, meta)
+    print(f"v17 only: count {len(lst17)} cap {sum(x['cap'] for x in lst17):.1f}", flush=True)
+    for x in lst17:
+        print(f"  {x['q'][:70]:70s} score%={x['score_pct']:.2f} rew={x['rew_day']:.2f} inv={x['inv_day']:.2f}")
 
 
 if __name__ == '__main__':
-    if '--loop' in sys.argv:
+    if '--v17-only' in sys.argv:
+        main_v17_only()
+    elif '--loop' in sys.argv:
         while True:
             now = datetime.datetime.now(datetime.timezone.utc)
             b = now.replace(hour=0, minute=20, second=0, microsecond=0)

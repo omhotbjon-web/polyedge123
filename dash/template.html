@@ -224,11 +224,11 @@ function spark(pts, w = 120, h = 28) {
 /* ---------- model metadata ---------- */
 const VERDICT = {
   lovende: ['v13','v13cap','v13c1','v16','v16g1'],
-  grense: ['v14rot1','v13mg','v13safe'],
+  grense: ['v14rot1','v13mg','v13safe','v17'],
   ulonnsom: ['v4safe','v5safe','v12','v12safe'],
   avsluttet: ['ns','combo','pause','young','dyn-200','dyn-1000','v3-all','v3-sel','v3-sel2','v4','v5','v5night','v14rot','v14rotsafe'],
 };
-const NEW = ['v16','v16g1'];
+const NEW = ['v17'];
 const GROUPS = [['lovende','Lovende','Tåler tapet vi faktisk ser i simulatorene (backtest 11. des)'],['grense','På grensen','Backtesten er positiv, men marginen mot faktisk tap per fylling er liten'],['ulonnsom','Ulønnsomme i backtest','Taper i backtesten når faktisk tap per fylling regnes med, men ikke åpenbart i live-simulatorene ennå'],['avsluttet','Avsluttet 11. des','Åpenbart ulønnsomme: taper i backtesten og i live-simulatorene. Ikke lenger simulert; tallene er sluttresultatet.']];
 const keyOf = s => { let k = s.id.replace(/^(rw|rt)-/, ''); if (k.endsWith('-200') && k !== 'dyn-200') k = k.slice(0, -4); return k; };
 const verdictOf = k => { for (const g in VERDICT) if (VERDICT[g].includes(k)) return g; return 'ulonnsom'; };

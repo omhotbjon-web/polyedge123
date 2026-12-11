@@ -147,7 +147,8 @@ def build_paper():
           ('rw-v14rot1', 'v14rot1', '', 'v14 rotasjon, lager maks 1×N', 1000, 'Som v14 rotasjon, men maks 1×N aksjer lager per side.'),
           ('rw-v14rotsafe', 'v14rotsafe', '', 'v14 rotasjon safe', 1000, 'Som v14 rotasjon, men bare markeder der vår andel av belønningen er ≤ 50 %.'),
           ('rw-v16', 'v16', '', 'Reward v16: rotasjon + cap 1 + stor-handel-vakt (10×N)', 1000, 'Som v14 rotasjon med lager maks 1×N, pluss vakt: en enkelt handel på ≥ 10×N aksjer mot én side trekker ordren vår på den siden og holder den av i 10 min.'),
-          ('rw-v16g1', 'v16g1', '', 'Reward v16: rotasjon + cap 1 + stor-handel-vakt (1×N)', 1000, 'Som v16, men vakten utløses av en enkelt handel på ≥ 1×N aksjer.')]
+          ('rw-v16g1', 'v16g1', '', 'Reward v16: rotasjon + cap 1 + stor-handel-vakt (1×N)', 1000, 'Som v16, men vakten utløses av en enkelt handel på ≥ 1×N aksjer.'),
+          ('rw-v17', 'v17', '', 'Reward v17: omhu-utvalg (straff for fills)', 1000, 'Som v16 (rotasjon + maks 1×N + stor-handel-vakt), men markedene velges med et ekstra tap på 3 cent per fylte aksje i 7-dagers-scoren, slik live-simuleringene viser. Velger færre markeder der vi blir fylt ofte, og hopper over markeder uten målt konkurranse. Start 11. des kveld.')]
     def hf_rows(logpath, prefix, state, rows, id_fn=lambda x: x, name_sfx='', desc_fn=lambda d: d, skip_empty=False):
         hst = jload(state, {}); L = [l for l in read_lines(logpath) if prefix in l]
         for sid, k, sub, name, cap, desc in rows:
@@ -165,7 +166,7 @@ def build_paper():
             add(id_fn(sid), name + name_sfx, 'Likviditetsbelønning', desc_fn(desc), {'Netto': pts, 'Belønning': pts, 'Beholdning': pts}, cap, reward_positions(mk), extra=ex, status='avsluttet' if k in RETIRED else 'aktiv')
 
     hf_rows('rw/hf.log', '| hf hrs', 'rw/hf_state.json', HF)
-    RT_KEYS = {'combo', 'pause', 'young', 'v4', 'v5', 'v5safe', 'v12', 'v12safe', 'v13', 'v13safe', 'v13mg', 'v13cap', 'v13c1', 'v14rot', 'v14rot1', 'v14rotsafe', 'v16', 'v16g1'}
+    RT_KEYS = {'combo', 'pause', 'young', 'v4', 'v5', 'v5safe', 'v12', 'v12safe', 'v13', 'v13safe', 'v13mg', 'v13cap', 'v13c1', 'v14rot', 'v14rot1', 'v14rotsafe', 'v16', 'v16g1', 'v17'}
     RT_DESC = "Samme portefølje som i hf, men simulert med Polymarkets sanntids-websocket: ordrebøker og handler i sanntid, boten reagerer innen ~2 s, hver handel matches mot ordreboken nivå for nivå. Startet 10. des 22:11 UTC. Sammenlign med raden uten (sanntid)."
     hf_rows('rw/hf2.log', '| hf2 hrs', 'rw/hf2_state.json', [r for r in HF if r[1] in RT_KEYS], lambda i: 'rt-' + i[3:], ' (sanntid)', lambda d: RT_DESC, True)
 
@@ -251,7 +252,7 @@ HF_IDS = {'rw-ns': 'ns', 'rw-combo': 'combo', 'rw-combo-200': 'combo $200', 'rw-
           'rw-v5': 'v5', 'rw-v5-200': 'v5 $200', 'rw-v5safe': 'v5safe', 'rw-v5night': 'v5night',
           'rw-v12': 'v12', 'rw-v12-200': 'v12 $200', 'rw-v12safe': 'v12safe',
           'rw-v13': 'v13', 'rw-v13safe': 'v13safe', 'rw-v13mg': 'v13mg', 'rw-v13cap': 'v13cap', 'rw-v13c1': 'v13c1',
-          'rw-v14rot': 'v14rot', 'rw-v14rot1': 'v14rot1', 'rw-v14rotsafe': 'v14rotsafe', 'rw-v16': 'v16', 'rw-v16g1': 'v16g1'}
+          'rw-v14rot': 'v14rot', 'rw-v14rot1': 'v14rot1', 'rw-v14rotsafe': 'v14rotsafe', 'rw-v16': 'v16', 'rw-v16g1': 'v16g1', 'rw-v17': 'v17'}
 
 
 def attach_hf(S):
