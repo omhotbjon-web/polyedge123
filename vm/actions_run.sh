@@ -26,13 +26,17 @@ while [ "$(date +%s)" -lt "$END" ]; do
   fi
 done
 echo "== ending run (early=$early) $(date -u +%FT%TZ)"
-gh workflow run paper.yml --ref main || echo "dispatch failed"
 pkill -f '^python3 (rw|mk|nbap|earn|mention|bo|arb|nflo)/' ; sleep 5
-python3 dash/build.py > /dev/null 2>&1 && cp dash/index.html docs/index.html
-git add $(logs_set) $(states_set) dash/index.html docs/index.html 2>/dev/null
+git add $(logs_set) $(states_set) 2>/dev/null
 git add -A paper real 2>/dev/null
 git diff --cached --quiet || git commit -q -m "data+state $(date -u +%FT%TZ)"
 echo "== other modified tracked files (discarded):"; git diff --name-only
 git stash -q 2>/dev/null || true
 for i in 1 2 3; do git pull -q --rebase -X theirs origin main && git push -q origin HEAD:main && { echo "== pushed"; break; }; sleep 5; done
+# rebuild the dashboard with the template now on main (a line-merged index.html can mix two template versions)
+python3 dash/build.py > /dev/null 2>&1 && cp dash/index.html docs/index.html
+git add dash/index.html docs/index.html
+git diff --cached --quiet || { git commit -q -m "dash $(date -u +%FT%TZ)"; git push -q origin HEAD:main || echo "dash push failed"; }
+gh workflow run paper.yml --ref main || echo "dispatch failed"
 echo "== done $(date -u +%FT%TZ)"
+
