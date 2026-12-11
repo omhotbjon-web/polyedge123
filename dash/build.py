@@ -162,6 +162,7 @@ def build_paper():
                 m = re.search(r'\| ' + lab + r' .*?\(queue fills (\d+), sweep (\d+), cross (\d+), peak cap \$(\d+), since ([\d.]+)h\)', Lk)
                 if m: ex = dict(qfills=int(m.group(1)), wfills=int(m.group(2)), xfills=int(m.group(3)), peak=None if sub else float(m.group(4)), hours=float(m.group(5)))
             if not sub: ex['closed'] = pf.get('n_closed')
+            ex['fsh'] = round(sum((x.get('fills') or 0) * (x.get('N') or 0) for x in mk.values()), 1)
             if not L and skip_empty: continue
             add(id_fn(sid), name + name_sfx, 'Likviditetsbelønning', desc_fn(desc), {'Netto': pts, 'Belønning': pts, 'Beholdning': pts}, cap, reward_positions(mk), extra=ex, status='avsluttet' if k in RETIRED else 'aktiv')
 
@@ -173,13 +174,14 @@ def build_paper():
     # directional / bet tests
     st = jload('mk/crypto_paper_state.json', {}); L = read_lines('mk/crypto_paper.log')
     ser = {lab: bet_series(L, st.get('start'), re.escape(lab) + ':') for lab in ('hit NO', 'hit YES', 'above NO', 'above YES')}
+    ser = {k: v for k, v in ser.items() if v}
     tot = []
-    if all(ser.values()):
-        n = min(len(v) for v in ser.values())
+    if ser:
+        vals = list(ser.values()); n = min(len(v) for v in vals)
         for i in range(n):
-            tot.append(dict(t=ser['hit NO'][i]['t'], net=sum(v[i]['net'] for v in ser.values()),
-                            bets=sum(v[i]['bets'] for v in ser.values()), settled=sum(v[i]['settled'] for v in ser.values()), won=None))
-    add('crypto', 'Krypto: barrier/above vs modell', 'Retningsspill', 'Kjøper side der bootstrap-modellen gir edge; fire varianter. P&L kun avgjorte spill.',
+            tot.append(dict(t=vals[0][i]['t'], net=sum(v[i]['net'] for v in vals),
+                            bets=sum(v[i]['bets'] for v in vals), settled=sum(v[i]['settled'] for v in vals), won=None))
+    add('crypto', 'Krypto: barrier/above vs modell', 'Retningsspill', 'Kjøper siden der bootstrap-modellen gir edge (hit NO, above NO, above YES). P&L teller kun avgjorte spill.',
         {'Netto': tot, **ser}, None, bet_positions(st.get('pos')), kind='bet')
 
     for sid, name, log, stf, lab, desc, side in [

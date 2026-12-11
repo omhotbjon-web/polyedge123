@@ -82,7 +82,7 @@ button.theme { background: none; border: 1px solid var(--border); color: var(--t
 .seg { display: inline-flex; gap: 6px; }
 .tiles { margin-bottom: 0; }
 .foot { max-width: 70ch; margin-top: 28px; }
-.mrow { display: grid; grid-template-columns: minmax(0,2.2fr) minmax(0,3fr) 90px 80px 80px 56px; gap: 10px; align-items: center; padding: 7px 8px; }
+.mrow { display: grid; grid-template-columns: minmax(0,2.2fr) minmax(0,2.4fr) 84px 84px 48px 70px 74px; gap: 10px; align-items: center; padding: 7px 8px; }
 .mrow .r, .mrow .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .mhead { font-size: 12px; border-bottom: 1px solid var(--axis); }
 .mrow.body { border-bottom: 1px solid var(--grid); cursor: pointer; }
@@ -98,11 +98,16 @@ button.link { background: none; border: 0; color: var(--s1); font: inherit; font
 .track .zero { left: 50%; top: 0; bottom: 0; width: 1px; background: var(--axis); }
 .track .bar { top: 4px; height: 10px; }
 .track .bt { position: absolute; top: 0; line-height: 18px; font-size: 12px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.tile .val.sm { font-size: 18px; }
+.dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; vertical-align: 1px; }
+.ok { color: var(--up); } .bad { color: var(--down); }
 @media (max-width: 640px) {
+  .tiles { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .tile .val { font-size: 19px; } .tile .val.sm { font-size: 15px; }
   .mhead { display: none; }
   .mrow { grid-template-columns: minmax(0,1fr) 84px; grid-template-areas: "name net" "bar bar" "mini mini"; row-gap: 4px; }
   .c-name { grid-area: name; } .c-net { grid-area: net; } .c-bar { grid-area: bar; } .c-mini { grid-area: mini; display: block; }
-  .c-rew, .c-inv, .c-fills { display: none; }
+  .c-oth, .c-fills, .c-tpf, .c-tol { display: none; }
 }
 </style>
 </head>
@@ -137,7 +142,7 @@ button.link { background: none; border: 0; color: var(--s1); font: inherit; font
 
   <section id="real"></section>
 
-  <p class="muted small foot">Alle reward-tall er papirtester: simulert bot på ekte ordrebøker og handler, belønning beregnet med Polymarkets formel og et forsiktig anslag på konkurransen. Sanntid = WebSocket, reagerer på 2 s. 15 sek = eldre simulator som poller hvert 15. sekund. Netto = belønning + kontanter + beholdning verdsatt til det den kan selges for nå. Gruppene bygger på backtest + faktisk tap per fylling 11. des, og er ikke en garanti.</p>
+  <p class="muted small foot">Alle reward-tall er papirtester: simulert bot på ekte ordrebøker og handler, belønning beregnet med Polymarkets formel og et forsiktig anslag på konkurransen. Sanntid = WebSocket, reagerer på 2 s. 15 sek = eldre simulator som poller hvert 15. sekund. Netto = belønning + kontanter + beholdning verdsatt til det den kan selges for nå. Gruppene bygger på backtest + faktisk tap per fylling 11. des, og er ikke en garanti. Tap/andel = −beholdning delt på antall fylte andeler i markedene modellen har nå; grønn når den er innenfor det backtesten tåler. Siden lastes på nytt hvert 10. minutt; GitHub oppdaterer dataene omtrent hver halvtime.</p>
 </div></div>
 
 <script>
@@ -153,7 +158,7 @@ const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '
 const SER = ['var(--s1)', 'var(--s2)', 'var(--s3)', 'var(--s4)', 'var(--s5)'];
 const now = Date.now() / 1000;
 
-$('#built').textContent = 'Oppdatert ' + fmtT(DATA.built) + ' · ' + DATA.paper.filter(s => s.kind === 'reward').length + ' reward-modeller · ' + DATA.paper.filter(s => s.kind === 'bet').length + ' retningsspill';
+$('#built').textContent = 'Oppdatert ' + fmtT(DATA.built) + ' · ' + new Set(DATA.paper.filter(s => s.kind === 'reward' && s.status !== 'avsluttet' && !s.id.endsWith('-200')).map(s => s.id.replace(/^(rw|rt)-/, ''))).size + ' aktive reward-modeller · ' + DATA.paper.filter(s => s.kind === 'bet').length + ' retningsspill';
 $('#themeBtn').onclick = () => {
   const r = document.documentElement, dark = r.dataset.theme ? r.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
   r.dataset.theme = dark ? 'light' : 'dark';
@@ -229,6 +234,11 @@ const VERDICT = {
   avsluttet: ['ns','combo','pause','young','dyn-200','dyn-1000','v3-all','v3-sel','v3-sel2','v4','v5','v5night','v14rot','v14rotsafe'],
 };
 const NEW = ['v17'];
+// backtest tolerance: extra loss per filled share (cents) a model can absorb before break-even (42-day backtest, 11 Dec). 0 = not profitable in backtest.
+const TOL = { v13: 12.7, v13mg: 6.7, v13cap: 8.9, v13c1: 3.3, v14rot1: 3.2, v12: 2.4, v16: 3.0, v16g1: 3.0, v13safe: 0, v12safe: 0, v5safe: 0, v4safe: 0 };
+const tpfOf = s => { const f = (s.extra || {}).fsh, inv = (s.last || {}).inv; return f > 0 && inv != null ? -inv / f * 100 : null; };
+const other = s => REW.find(x => !simOf(x) && x.key === s.key && is200(x) === is200(s) && x.id !== s.id);
+const cents = v => v == null ? '–' : (v < 0 ? '−' : '') + nb(v, 1) + ' c';
 const GROUPS = [['lovende','Lovende','Tåler tapet vi faktisk ser i simulatorene (backtest 11. des)'],['grense','På grensen','Backtesten er positiv, men marginen mot faktisk tap per fylling er liten'],['ulonnsom','Ulønnsomme i backtest','Taper i backtesten når faktisk tap per fylling regnes med, men ikke åpenbart i live-simulatorene ennå'],['avsluttet','Avsluttet 11. des','Åpenbart ulønnsomme: taper i backtesten og i live-simulatorene. Ikke lenger simulert; tallene er sluttresultatet.']];
 const keyOf = s => { let k = s.id.replace(/^(rw|rt)-/, ''); if (k.endsWith('-200') && k !== 'dyn-200') k = k.slice(0, -4); return k; };
 const verdictOf = k => { for (const g in VERDICT) if (VERDICT[g].includes(k)) return g; return 'ulonnsom'; };
@@ -268,24 +278,30 @@ function renderControls() {
 }
 
 function renderTiles() {
-  const m = REW.filter(s => simOf(s) && (s.cap || 0) >= 500);
-  const pos = m.filter(s => s.net > 0).length, best = [...m].sort((a, b) => b.net - a.net)[0];
-  const rew = m.reduce((a, s) => a + (s.last?.rew || 0), 0), inv = m.reduce((a, s) => a + (s.last?.inv || 0), 0);
-  $('#finding').textContent = `${pos} av ${m.length} reward-modeller i pluss`;
+  const m = REW.filter(s => simOf(s) && (s.cap || 0) >= 500 && s.status !== 'avsluttet');
+  const pos = m.filter(s => s.net > 0).length;
+  const good = m.filter(s => ['lovende', 'grense'].includes(verdictOf(s.key)));
+  const best = [...good].sort((a, b) => b.net - a.net)[0];
+  const hrs = Math.max(0, ...m.map(s => +((s.extra || {}).hours || 0)));
+  const fills = m.reduce((a, s) => a + ((s.last || {}).fills || 0), 0);
+  const ageMin = (Date.now() / 1000 - DATA.built) / 60;
+  const st = ageMin < 50 ? ['var(--good)', 'Fersk'] : ageMin < 120 ? ['var(--warning)', 'Forsinket'] : ['var(--critical)', 'Stoppet?'];
+  const ageTxt = ageMin < 90 ? `${Math.round(ageMin)} min siden` : `${(ageMin / 60).toFixed(1).replace('.', ',')} t siden`;
+  $('#finding').textContent = `${pos} av ${m.length} aktive modeller i pluss`;
   $('#tiles').innerHTML = [
-    ['I pluss', `${pos} av ${m.length}`, '', ''],
-    ['Beste', best ? susd(best.net) : '–', best ? esc(shortName(best)) : '', best ? cls(best.net) : ''],
-    ['Sum belønning', usd(rew), '', ''],
-    ['Sum beholdning', susd(inv), '', cls(inv)],
+    ['Aktive i pluss', `${pos} av ${m.length}`, sim === 'rt' ? 'sanntidssimulatoren' : '15-sek-simulatoren', ''],
+    ['Beste lovende', best ? susd(best.net) : '–', best ? esc(shortName(best)) : '', best ? cls(best.net) : ''],
+    ['Fills totalt', String(fills), `lengste test har gått ${hrs.toFixed(1).replace('.', ',')} t`, ''],
+    ['Data', `<span class="dot" style="background:${st[0]}"></span>${st[1]}`, `oppdatert ${ageTxt}`, 'sm'],
   ].map(([l, v, s, c]) => `<div class="card tile"><div class="lab">${l}</div><div class="val ${c}">${v}</div><div class="sub">${s || '&nbsp;'}</div></div>`).join('');
 }
 
 function barCell(v, scale) {
-  const w = Math.min(Math.abs(v) / scale * 50, 50), long = w > 20, p = v >= 0, txt = (v > 0 ? '+' : v < 0 ? '−' : '') + nb(v, 1) + ' %';
+  const w = Math.min(Math.abs(v) / scale * 50, 50), p = v >= 0, txt = (v > 0 ? '+' : v < 0 ? '−' : '') + nb(v, 1) + ' %';
   const col = p ? 'var(--up)' : 'var(--down)';
   const bar = `<i class="bar" style="${p ? 'left:50%' : 'right:50%'};width:${w}%;background:${col};border-radius:${p ? '0 3px 3px 0' : '3px 0 0 3px'}"></i>`;
   const side = p ? 'left' : 'right';
-  const tx = long ? `<span class="bt" style="${side}:calc(50% + 4px);color:var(--surface-1)">${txt}</span>` : `<span class="bt" style="${side}:calc(50% + ${w}% + 4px)">${txt}</span>`;
+  const tx = `<span class="bt" style="${side}:calc(50% + ${w}% + 4px)">${txt}</span>`;
   return `<div class="track"><i class="zero"></i>${bar}${tx}</div>`;
 }
 
@@ -293,7 +309,8 @@ function renderRows() {
   const gs = visibleGroups(), shown = gs.filter(g => (g.id !== 'ulonnsom' && g.id !== 'avsluttet') || showBad);
   const vals = shown.flatMap(g => g.rows).map(s => s.cap ? s.net / s.cap * 100 : 0);
   const scale = Math.max(2, ...vals.map(Math.abs));
-  let h = `<div class="mrow mhead muted"><div>Modell</div><div>Utvikling i % av kapital</div><div class="r">Netto</div><div class="r">Belønning</div><div class="r">Beholdning</div><div class="r">Fills</div></div>`;
+  const oname = sim === 'rt' ? '15 sek' : 'Sanntid';
+  let h = `<div class="mrow mhead muted"><div>Modell</div><div>Utvikling i % av kapital</div><div class="r">Netto</div><div class="r" title="Samme modell i den andre simulatoren">${oname}</div><div class="r">Fills</div><div class="r" title="Lagertap per fylte andel (cent). Negativt = gevinst.">Tap/andel</div><div class="r" title="Hvor mye tap per fylte andel backtesten tåler før null">Tåler</div></div>`;
   for (const g of gs) {
     if ((g.id === 'ulonnsom' || g.id === 'avsluttet') && !showBad) {
       if (g.rows.length) h += `<div class="ghead muted small"><span>${g.rows.length} ${g.id === 'avsluttet' ? 'avsluttede' : 'ulønnsomme'} modeller skjult</span> <button type="button" class="link" id="showBad">Vis</button></div>`;
@@ -305,14 +322,19 @@ function renderRows() {
       const parts = [ex.hours != null ? `${(+ex.hours).toFixed(1).replace('.', ',')} t` : null, l.n != null ? `${l.n} markeder` : null, s.cap ? `kapital $${s.cap}` : null].filter(Boolean).join(' · ');
       const stale = s.age > 3 * 3600 ? ` · <span style="color:var(--warning)">stille</span>` : '';
       const badge = NEW.includes(s.key) ? ` <span class="pill">ny</span>` : '';
+      const o = other(s), tpf = tpfOf(s), tol = TOL[s.key];
+      const tolTxt = tol == null ? '–' : tol <= 0 ? '≤ 0' : nb(tol, 1) + ' c';
+      const okc = tol == null || tpf == null ? '' : (tol > 0 && tpf <= tol ? 'ok' : 'bad');
+      const okw = okc === 'ok' ? ' (innenfor)' : okc === 'bad' ? ' (over)' : '';
       h += `<div class="mrow body ${s.id === sel ? 'sel' : ''}" data-id="${esc(s.id)}" tabindex="0" role="button">
         <div class="c-name"><div class="nm">${esc(shortName(s))}${badge}</div><div class="muted small">${esc(parts)}${stale}</div></div>
         <div class="c-bar">${barCell(v, scale)}</div>
         <div class="c-net num ${cls(s.net)}"><b>${susd(s.net)}</b></div>
-        <div class="c-rew num">${usd(l.rew)}</div>
-        <div class="c-inv num ${cls(l.inv)}">${susd(l.inv)}</div>
+        <div class="c-oth num muted ${o ? cls(o.net) : ''}">${o ? susd(o.net) : '–'}</div>
         <div class="c-fills num">${l.fills ?? 0}</div>
-        <div class="c-mini muted small">Belønning ${usd(l.rew)} · Beholdning ${susd(l.inv)} · ${l.fills ?? 0} fills</div></div>`;
+        <div class="c-tpf num ${okc}">${cents(tpf)}</div>
+        <div class="c-tol num muted">${tolTxt}</div>
+        <div class="c-mini muted small">${oname} ${o ? susd(o.net) : '–'} · ${l.fills ?? 0} fills · tap/andel <span class="${okc}">${cents(tpf)}</span>, tåler ${tolTxt}${okw}</div></div>`;
     }
   }
   $('#models').innerHTML = h;
@@ -348,6 +370,7 @@ function detail() {
   const l = s.last || {};
   const facts = s.kind === 'reward'
     ? [`Netto ${susd(s.net)}`, `Belønning ${usd(l.rew)}`, `Lager (salgsverdi nå) ${susd(l.inv)}`, `${l.n ?? '–'} markeder`, `${l.fills ?? 0} fills` + (s.extra.qfills != null ? ` (${s.extra.qfills} via kø, ${s.extra.wfills} via sveip, ${s.extra.xfills} via kryss)` : ''),
+       tpfOf(s) != null ? `Lagertap per fylte andel ${cents(tpfOf(s))} (${nb(s.extra.fsh, 0)} andeler fylt i nåværende markeder)` : null,
        s.extra.peak ? `Mest bundet kapital ${usd(s.extra.peak, 0)}` : null, s.extra.hours != null ? `${s.extra.hours.toFixed(1)} t siden start` : null, s.extra.closed ? `${s.extra.closed} markeder solgt ut ved omallokering` : null]
     : s.kind === 'bet' ? [`Netto ${susd(s.net)}`, `${l.bets ?? 0} spill`, `${l.settled ?? 0} avgjort`, l.won != null ? `${l.won} vunnet` : null]
     : [`${s.extra.events} events sett`, `${s.extra.arbs} med arbitrasje`];
@@ -391,6 +414,7 @@ function real() {
 
 real(); sel = firstRow(); renderAll();
 let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { detail(); if (DATA.real.equity.length && $('#rchart')) lineChart($('#rchart'), [{ name: 'Netto', pts: DATA.real.equity, color: SER[0] }], { height: 220 }); }, 150); });
+setInterval(() => { if (document.visibilityState === 'visible') location.reload(); }, 10 * 60 * 1000);
 </script>
 </body>
 </html>
