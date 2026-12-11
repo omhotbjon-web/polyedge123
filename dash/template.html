@@ -101,6 +101,10 @@ button.link { background: none; border: 0; color: var(--s1); font: inherit; font
 .tile .val.sm { font-size: 18px; }
 .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; vertical-align: 1px; }
 .ok { color: var(--up); } .bad { color: var(--down); }
+.cmp-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.cmp-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.cmp-chips .chip { font-size: 12px; padding: 3px 10px; }
+.cmp-chips .chip .dot { margin-right: 5px; }
 @media (max-width: 640px) {
   .tiles { grid-template-columns: 1fr 1fr; gap: 8px; }
   .tile .val { font-size: 19px; } .tile .val.sm { font-size: 15px; }
@@ -124,6 +128,15 @@ button.link { background: none; border: 0; color: var(--s1); font: inherit; font
     <button class="chip" type="button" id="tBad" aria-pressed="false">Vis ulønnsomme</button>
   </div>
   <div class="tiles" id="tiles"></div>
+  <section>
+    <div class="card">
+      <div class="cmp-head"><h2>Sammenligning over tid</h2><button class="chip" type="button" id="cmpAlign" aria-pressed="false">Fra samme start</button></div>
+      <div class="muted small" style="margin:2px 0 10px">Velg opptil fem modeller å fremheve (trykk for å slå av/på). Grå linjer er de andre aktive modellene. Alle har $1000 i kapital.</div>
+      <div class="cmp-chips" id="cmpChips"></div>
+      <div class="chart" id="cmpChart"></div>
+      <div class="muted small" style="margin-top:6px" id="cmpNote"></div>
+    </div>
+  </section>
 
   <section>
     <div class="card">
@@ -192,16 +205,19 @@ function lineChart(el, series, { height = 260, zero = true } = {}) {
   series.forEach((s, i) => {
     if (!s.pts.length) return;
     const d = s.pts.map((p, j) => (j ? 'L' : 'M') + X(p[0]).toFixed(1) + ' ' + Y(p[1]).toFixed(1)).join('');
-    lines += `<path d="${d}" fill="none" stroke="${s.color || SER[i]}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`;
+    lines += `<path d="${d}" fill="none" stroke="${s.ctx ? 'var(--axis)' : (s.color || SER[i])}" stroke-width="${s.ctx ? 1.25 : 2}" stroke-linejoin="round" stroke-linecap="round"/>`;
   });
   el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" height="${H}" role="img" aria-label="Linjediagram">${g}${lines}<line class="xh" y1="${m.t}" y2="${H - m.b}" stroke="var(--axis)" stroke-width="1" style="display:none"/><g class="dots"></g><rect x="${m.l}" y="${m.t}" width="${W - m.l - m.r}" height="${H - m.t - m.b}" fill="transparent"/></svg><div class="tip"></div>`;
   const svg = $('svg', el), tip = $('.tip', el), xh = $('.xh', el), dots = $('.dots', el);
   const near = (pts, t) => { let b = pts[0]; for (const p of pts) if (Math.abs(p[0] - t) < Math.abs(b[0] - t)) b = p; return b; };
+  const hide = () => { tip.style.display = 'none'; xh.style.display = 'none'; dots.innerHTML = ''; };
   svg.addEventListener('pointermove', e => {
     const r = svg.getBoundingClientRect(), px = (e.clientX - r.left) * W / r.width;
     const t = x0 + (px - m.l) / (W - m.l - m.r) * (x1 - x0);
     if (px < m.l || px > W - m.r) { hide(); return; }
-    const rows = series.map((s, i) => s.pts.length ? { s, i, p: near(s.pts, t) } : null).filter(Boolean);
+    const rows = series.map((s, i) => s.pts.length && !s.ctx ? { s, i, p: near(s.pts, t) } : null).filter(Boolean);
+    if (!rows.length) { hide(); return; }
+    rows.sort((a, b) => b.p[1] - a.p[1]);
     const tt = rows[0].p[0];
     xh.setAttribute('x1', X(tt)); xh.setAttribute('x2', X(tt)); xh.style.display = '';
     dots.innerHTML = rows.map(({ s, i, p }) => `<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="4" fill="${s.color || SER[i]}" stroke="var(--surface-1)" stroke-width="2"/>`).join('');
@@ -210,7 +226,6 @@ function lineChart(el, series, { height = 260, zero = true } = {}) {
     const left = X(tt) / W * r.width;
     tip.style.left = Math.min(left + 14, r.width - tip.offsetWidth - 4) + 'px'; tip.style.top = '8px';
   });
-  const hide = () => { tip.style.display = 'none'; xh.style.display = 'none'; dots.innerHTML = ''; };
   svg.addEventListener('pointerleave', hide);
 }
 function niceStep(x) { const p = Math.pow(10, Math.floor(Math.log10(x || 1))), n = x / p; return (n <= 1 ? 1 : n <= 2 ? 2 : n <= 2.5 ? 2.5 : n <= 5 ? 5 : 10) * p; }
@@ -359,7 +374,51 @@ function renderBets() {
   $('#bets').querySelectorAll('tr.row').forEach(tr => tr.onclick = () => { sel = tr.dataset.id; renderRows(); renderBets(); detail(); });
 }
 
-function renderAll() { renderControls(); renderTiles(); renderRows(); renderBets(); detail(); }
+/* ---------- comparison over time ---------- */
+let cmpSel = ['v13c1', 'v13cap', 'v13', 'v16', 'v12'], cmpAlign = false;
+const cmpSlot = {};  // key -> colour index, kept while the key stays highlighted (colour follows the model, not its rank)
+cmpSel.forEach((k, i) => cmpSlot[k] = i);
+function cmpModels() {
+  return REW.filter(s => simOf(s) && !is200(s) && (s.cap || 0) >= 500 && s.status !== 'avsluttet'
+    && (showBad || verdictOf(s.key) !== 'ulonnsom') && (s.series['Netto'] || []).length)
+    .sort((a, b) => b.net - a.net);
+}
+function renderCompare() {
+  const ms = cmpModels(), keys = ms.map(s => s.key);
+  const hi = cmpSel.filter(k => keys.includes(k));
+  $('#cmpChips').innerHTML = ms.map(s => {
+    const on = hi.includes(s.key);
+    return `<button class="chip" type="button" data-k="${esc(s.key)}" aria-pressed="${on}">${on ? `<span class="dot" style="background:${SER[cmpSlot[s.key]]}"></span>` : ''}${esc(shortName(s))}</button>`;
+  }).join('');
+  $('#cmpChips').querySelectorAll('button').forEach(b => b.onclick = () => {
+    const k = b.dataset.k;
+    if (cmpSel.includes(k)) { cmpSel = cmpSel.filter(x => x !== k); delete cmpSlot[k]; }
+    else {
+      if (cmpSel.length >= 5) { const drop = cmpSel.shift(); delete cmpSlot[drop]; }
+      const used = new Set(Object.values(cmpSlot)); let slot = 0; while (used.has(slot)) slot++;
+      cmpSel.push(k); cmpSlot[k] = slot;
+    }
+    renderCompare();
+  });
+  $('#cmpAlign').setAttribute('aria-pressed', cmpAlign);
+  const hiM = ms.filter(s => hi.includes(s.key));
+  let t0 = null;
+  if (cmpAlign && hiM.length) t0 = Math.max(...hiM.map(s => s.series['Netto'][0][0]));
+  const prep = s => {
+    let pts = s.series['Netto'];
+    if (t0 != null) { pts = pts.filter(p => p[0] >= t0); if (pts.length) { const b = pts[0][1]; pts = pts.map(p => [p[0], p[1] - b]); } }
+    return pts;
+  };
+  const ser = [
+    ...ms.filter(s => !hi.includes(s.key)).map(s => ({ name: shortName(s), pts: prep(s), ctx: true })),
+    ...hiM.map(s => ({ name: shortName(s), pts: prep(s), color: SER[cmpSlot[s.key]] })),
+  ];
+  lineChart($('#cmpChart'), ser, { height: innerWidth < 640 ? 240 : 300 });
+  $('#cmpNote').textContent = (t0 != null ? `Alle fremhevede er satt til $0 ved ${fmtT(t0)}, da den sist startede av dem begynte. ` : 'Hver linje starter på $0 da modellen startet. ')
+    + `Viser ${sim === 'rt' ? 'sanntidssimulatoren' : '15-sek-simulatoren'}. Rette strekk er perioder uten data.`;
+}
+$('#cmpAlign').onclick = () => { cmpAlign = !cmpAlign; renderCompare(); };
+function renderAll() { renderControls(); renderTiles(); renderCompare(); renderRows(); renderBets(); detail(); }
 $('#t200').onclick = () => { show200 = !show200; renderAll(); };
 $('#tBad').onclick = () => { showBad = !showBad; renderAll(); };
 
