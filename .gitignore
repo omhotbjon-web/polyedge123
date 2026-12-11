@@ -1,0 +1,8 @@
+data/
+archive/
+__pycache__/
+*.pyc
+*.tmp
+vm/payload.tgz
+vm/polyedge_vm.tar.gz
+vm/bootstrap.tgz

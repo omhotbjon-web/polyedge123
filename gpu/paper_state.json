@@ -1,0 +1,44 @@
+{
+ "bets": {
+  "7277635": {
+   "ev": "b200-average-rental-price-in-december-2026",
+   "q": "Will the average Ornn B200 rental price in December 2026 be above $9.00?",
+   "side": "YES",
+   "px": 0.29,
+   "stake": 10,
+   "t": "2026-12-08 13:05:06.326127+00:00",
+   "strategy": "avg_model_b200",
+   "days_left": 23
+  },
+  "7277636": {
+   "ev": "b200-average-rental-price-in-december-2026",
+   "q": "Will the average Ornn B200 rental price in December 2026 be above $8.80?",
+   "side": "YES",
+   "px": 0.42,
+   "stake": 10,
+   "t": "2026-12-08 13:05:06.470432+00:00",
+   "strategy": "avg_model_b200",
+   "days_left": 23
+  },
+  "7277637": {
+   "ev": "b200-average-rental-price-in-december-2026",
+   "q": "Will the average Ornn B200 rental price in December 2026 be above $8.60?",
+   "side": "YES",
+   "px": 0.58,
+   "stake": 10,
+   "t": "2026-12-08 13:05:06.613865+00:00",
+   "strategy": "avg_model_b200",
+   "days_left": 23
+  },
+  "7277638": {
+   "ev": "b200-average-rental-price-in-december-2026",
+   "q": "Will the average Ornn B200 rental price in December 2026 be above $8.40?",
+   "side": "YES",
+   "px": 0.73,
+   "stake": 10,
+   "t": "2026-12-08 13:05:06.761630+00:00",
+   "strategy": "avg_model_b200",
+   "days_left": 23
+  }
+ }
+}

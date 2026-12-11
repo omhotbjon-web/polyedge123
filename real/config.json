@@ -1,0 +1,9 @@
+{
+  "wallet": "",
+  "default_strategy": "manuell",
+  "strategies": {
+    "reward-dyn": {"name": "Reward: dynamisk", "paper": "rw-dyn-200", "budget": 200},
+    "manuell": {"name": "Manuelle handler", "paper": null, "budget": null}
+  },
+  "map": {}
+}

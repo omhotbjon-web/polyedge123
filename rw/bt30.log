@@ -1,0 +1,25 @@
+combo (alltid tosidig) {'markets': 42, 'reward': 141.8, 'inventory_mid': -8.5, 'inventory_bid': -89.0, 'net_mid': 133.3, 'fills': 1365, 'capital_days': 10921, 'net_pct_per_day': 1.22, 'reward_pct_per_day': 1.298}
+combo + 6t pause {'markets': 42, 'reward': 131.7, 'inventory_mid': 59.8, 'inventory_bid': -16.0, 'net_mid': 191.4, 'fills': 566, 'capital_days': 10921, 'net_pct_per_day': 1.753, 'reward_pct_per_day': 1.206}
+unge markeder {'markets': 26, 'reward': 207.9, 'inventory_mid': -105.2, 'inventory_bid': -137.2, 'net_mid': 102.7, 'fills': 780, 'capital_days': 11882, 'net_pct_per_day': 0.864, 'reward_pct_per_day': 1.749}
+sportsfutures {'markets': 40, 'reward': 425.2, 'inventory_mid': 1448.2, 'inventory_bid': 844.1, 'net_mid': 1873.4, 'fills': 1679, 'capital_days': 112586, 'net_pct_per_day': 1.664, 'reward_pct_per_day': 0.378}
+combo (alltid tosidig) $200 {'markets': 7, 'reward': np.float64(13.9), 'inventory_mid': np.float64(-10.8), 'inventory_bid': np.float64(-25.7), 'net_mid': np.float64(3.1), 'fills': 172, 'capital_days': 1109, 'net_pct_per_day': np.float64(0.276), 'reward_pct_per_day': np.float64(1.251)}
+combo + 6t pause $200 {'markets': 7, 'reward': np.float64(16.6), 'inventory_mid': np.float64(25.5), 'inventory_bid': np.float64(11.3), 'net_mid': np.float64(42.1), 'fills': 68, 'capital_days': 1109, 'net_pct_per_day': np.float64(3.798), 'reward_pct_per_day': np.float64(1.496)}
+unge markeder $200 {'markets': 1, 'reward': np.float64(12.4), 'inventory_mid': np.float64(-108.6), 'inventory_bid': np.float64(-111.6), 'net_mid': np.float64(-96.2), 'fills': 29, 'capital_days': 2884, 'net_pct_per_day': np.float64(-3.336), 'reward_pct_per_day': np.float64(0.429)}
+              test                                                                                                 market  in200         capd  inv_bid  days    rew     inv     net  fills
+136  sportsfutures              Will Jahmyr Gibbs finish the 2026-27 NFL regular season with the most rushing touchdowns?  False  2880.000000  -154.14  30.0   0.34 -149.64 -149.31     13
+148  sportsfutures                      Will Calvin Ridley have 224.5+ receiving yards in the 2026-27 NFL regular season?  False  2880.000000  -226.79  30.0   2.18 -125.69 -123.50     20
+140  sportsfutures                     Will Justin Herbert have 3,099.5+ passing yards in the 2026-27 NFL regular season?  False  2880.000000  -126.00  30.0   0.58 -114.00 -113.42      5
+84   unge markeder                                          Will NVIDIA (NVDA) get a credit rating downgrade before 2028?   True  2883.556991  -111.56  14.7  12.36 -108.56  -96.20     29
+115  sportsfutures                       Will CeeDee Lamb finish the 2026-27 NFL regular season with the most receptions?  False  2880.000000   -90.29  30.0   0.38  -79.64  -79.27     18
+116  sportsfutures                                         Will Davion Mitchell win the 2026-27 NBA Most Improved Player?  False  2880.000000   -82.35  30.0   7.16  -73.95  -66.79      9
+142  sportsfutures                              Will Luka Doncic lead the NBA in three-pointers made per game in 2026-27?  False  2880.000000   -81.28  30.0   4.90  -70.78  -65.88     34
+129  sportsfutures                   Will Davante Adams have 7.5+ receiving touchdowns in the 2026-27 NFL regular season?  False  2880.000000   -72.73  30.0   0.25  -59.23  -58.98     16
+118  sportsfutures  Will Fernando Mendoza win the 2026 NFL Offensive Rookie of the Year award for the 2026-27 NFL season?  False  2880.000000   -53.10  30.0   0.08  -51.60  -51.52      9
+89   unge markeder                                      Howard Lutnick publicly testifies before Congress by December 17?  False   377.820625   -51.74   7.7   0.97  -47.99  -47.02     10
+                       test                                                                                      market  in200    capd  inv_bid  days    rew     inv     net  fills
+5    combo (alltid tosidig)                                     Will Dejan Šoškić be the next Prime Minister of Serbia?  False  2940.0    88.19  30.0  52.47   97.64  150.11    437
+128           sportsfutures  Will Jaxon Smith-Njigba have 12.5+ receiving touchdowns in the 2026-27 NFL regular season?  False  2880.0   122.87  30.0   0.20  155.32  155.52     79
+139           sportsfutures             Will Brock Purdy have 4,299.5+ passing yards in the 2026-27 NFL regular season?  False  2880.0   166.67  30.0   6.96  167.62  174.59     77
+120           sportsfutures          Will Jordan Addison have 474.5+ receiving yards in the 2026-27 NFL regular season?  False  2880.0   139.35  30.0  34.74  145.35  180.09     40
+144           sportsfutures                              Will there be 8+ NFL Scorigamis in the 2026-27 regular season?  False  2880.0   172.85  30.0  33.56  176.85  210.41     91
+117           sportsfutures      Will Kenneth Walker III have 1,324.5+ rushing yards in the 2026-27 NFL regular season?  False  2880.0   515.46  30.0  39.56  515.73  555.30    291

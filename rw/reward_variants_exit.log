@@ -1,0 +1,6 @@
+markets 44 capital 1000
+V0      A: rew $  6034 inv $ -2286 net $ +3749 (half-rew net $  +731) fills 2841 | B: rew $  6034 inv $ -1626 net $ +4409 (half-rew net $ +1392) fills 2210
+V1      A: rew $  5516 inv $  -511 net $ +5005 (half-rew net $ +2247) fills 1075 | B: rew $  4534 inv $  -394 net $ +4140 (half-rew net $ +1873) fills  812
+V2_6h   A: rew $  5473 inv $  -144 net $ +5330 (half-rew net $ +2593) fills  201 | B: rew $  4639 inv $  -345 net $ +4294 (half-rew net $ +1974) fills  550
+V2_24h  A: rew $  5359 inv $   -21 net $ +5338 (half-rew net $ +2658) fills  118 | B: rew $  4236 inv $  -190 net $ +4045 (half-rew net $ +1928) fills  299
+V3_6h   A: rew $  5412 inv $   -96 net $ +5316 (half-rew net $ +2610) fills  155 | B: rew $  4250 inv $  -272 net $ +3978 (half-rew net $ +1853) fills  384

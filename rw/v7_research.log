@@ -1,0 +1,22 @@
+start 420
+info done 10
+fetched 25 12 s
+fetched 50 15 s
+fetched 75 17 s
+fetched 100 20 s
+fetched 125 23 s
+fetched 150 26 s
+fetched 175 29 s
+fetched 200 32 s
+fetched 225 35 s
+fetched 250 38 s
+fetched 275 41 s
+fetched 300 44 s
+fetched 325 47 s
+fetched 350 50 s
+fetched 375 54 s
+fetched 400 57 s
+420 candidates, data in 60s
+/usr/local/lib/python3.13/site-packages/numpy/lib/_nanfunctions_impl.py:1997: RuntimeWarning: Degrees of freedom <= 0 for slice.
+  var = nanvar(a, axis=axis, dtype=dtype, out=out, ddof=ddof,
+384 markets simulated, 29496 rows in 68s

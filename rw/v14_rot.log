@@ -1,0 +1,5 @@
+300 candidates, data in 14s
+/home/user/polyedge/rw/v14_rot.py:23: RuntimeWarning: Mean of empty slice
+  move=float(abs(np.nanmean(cw[-30:]) - np.nanmean(cw[:30]))), rng=float(np.nanmax(cw) - np.nanmin(cw)))
+skipped (>=39000 trades): 0
+254 markets simulated, 10150 rows in 18s

@@ -1,0 +1,17 @@
+start 300
+info done 7
+fetched 25 9 s
+fetched 50 10 s
+fetched 75 11 s
+fetched 100 13 s
+fetched 125 14 s
+fetched 150 16 s
+fetched 175 19 s
+fetched 200 21 s
+fetched 225 23 s
+fetched 250 26 s
+fetched 275 28 s
+fetched 300 31 s
+300 candidates, data in 32s
+skipped (>=39000 trades): 0
+265 markets simulated, 12867 rows in 38s

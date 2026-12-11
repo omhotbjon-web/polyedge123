@@ -1,0 +1,10 @@
+.git/
+*.log
+*_state.json
+rw/select_v14.json
+dash/index.html
+paper/
+real/
+data/
+archive/
+__pycache__/

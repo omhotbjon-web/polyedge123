@@ -1,0 +1,895 @@
+{
+ "at": 1796917769,
+ "tests": [
+  {
+   "test": "combo $1000",
+   "wall_days": 2.1,
+   "obs_days": 0.94,
+   "markets": 44,
+   "paper_reward": 172.68,
+   "paper_inv": 43.05,
+   "paper_net": 215.72,
+   "paper_fills": 632,
+   "replicaA_inv_bid": -54.76,
+   "replicaA_fills": 787,
+   "real_reward": 125.93,
+   "real_inv_bid": -203.08,
+   "real_inv_mid": -136.61,
+   "real_fills": 307,
+   "real_net_bid": -77.15,
+   "real_net_mid": -10.67,
+   "b247_reward_day": 106.94,
+   "b247_inv_mid_day": -53.77,
+   "b247_fills": 494,
+   "b247_net_mid_day": 53.17,
+   "worst": [
+    {
+     "market": "Will Alysa Liu be TIME's Athlete of the Year for 2026?",
+     "paper_rew": 0.12,
+     "paper_inv": -3.36,
+     "rew_real": 0.05,
+     "real_inv_mid": -35.51,
+     "real_fills": 9
+    },
+    {
+     "market": "Next Muse Spark (1.4+) released by December 31, 2026?",
+     "paper_rew": 4.43,
+     "paper_inv": -6.04,
+     "rew_real": 1.38,
+     "real_inv_mid": -16.4,
+     "real_fills": 3
+    },
+    {
+     "market": "Will NVIDIA (NVDA) file its Q3 FY27 10-Q by December 23, 2026?",
+     "paper_rew": 1.27,
+     "paper_inv": 2.29,
+     "rew_real": 0.32,
+     "real_inv_mid": -11.97,
+     "real_fills": 6
+    },
+    {
+     "market": "Will another result occur for the next governing coalition of Israel?",
+     "paper_rew": 0.22,
+     "paper_inv": -5.34,
+     "rew_real": 0.03,
+     "real_inv_mid": -8.78,
+     "real_fills": 4
+    },
+    {
+     "market": "Will Partit dels Socialistes de Catalunya (PSC) win the Barcelona city council election?",
+     "paper_rew": 3.64,
+     "paper_inv": 0.37,
+     "rew_real": 1.49,
+     "real_inv_mid": -9.7,
+     "real_fills": 7
+    }
+   ],
+   "best": [
+    {
+     "market": "Will \"The Angry Birds Movie 3\" 5-Day Opening Weekend Box Office be between 18m and 22m?",
+     "paper_rew": 6.97,
+     "paper_inv": 2.29,
+     "rew_real": 3.23,
+     "real_inv_mid": 4.1,
+     "real_fills": 11
+    },
+    {
+     "market": "Will Elon Musk\u2019s net worth be between $900B and $1.00T on December 31, 2026?",
+     "paper_rew": 10.72,
+     "paper_inv": -0.0,
+     "rew_real": 10.63,
+     "real_inv_mid": 0.0,
+     "real_fills": 2
+    },
+    {
+     "market": "Will the Central Bank of Colombia make no change to the monetary policy interest rate at the April meeting?",
+     "paper_rew": 13.64,
+     "paper_inv": -16.81,
+     "rew_real": 10.91,
+     "real_inv_mid": 0.37,
+     "real_fills": 7
+    },
+    {
+     "market": "Israel military action against Syria by January 31, 2027?",
+     "paper_rew": 25.65,
+     "paper_inv": -4.25,
+     "rew_real": 19.4,
+     "real_inv_mid": -3.76,
+     "real_fills": 7
+    },
+    {
+     "market": "Will Emir Zild\u017eovi\u0107 be the next Serbian Minister of Finance?",
+     "paper_rew": 32.2,
+     "paper_inv": 0.53,
+     "rew_real": 27.71,
+     "real_inv_mid": -1.27,
+     "real_fills": 8
+    }
+   ]
+  },
+  {
+   "test": "combo $200",
+   "wall_days": 2.1,
+   "obs_days": 0.94,
+   "markets": 8,
+   "paper_reward": 43.73,
+   "paper_inv": -4.94,
+   "paper_net": 38.79,
+   "paper_fills": 60,
+   "replicaA_inv_bid": -39.32,
+   "replicaA_fills": 74,
+   "real_reward": 33.4,
+   "real_inv_bid": -66.94,
+   "real_inv_mid": -52.47,
+   "real_fills": 51,
+   "real_net_bid": -33.55,
+   "real_net_mid": -19.07,
+   "b247_reward_day": 20.99,
+   "b247_inv_mid_day": -25.37,
+   "b247_fills": 72,
+   "b247_net_mid_day": -4.39,
+   "worst": [
+    {
+     "market": "Will Alysa Liu be TIME's Athlete of the Year for 2026?",
+     "paper_rew": 0.12,
+     "paper_inv": -3.36,
+     "rew_real": 0.05,
+     "real_inv_mid": -35.51,
+     "real_fills": 9
+    },
+    {
+     "market": "Will Partit dels Socialistes de Catalunya (PSC) win the Barcelona city council election?",
+     "paper_rew": 3.64,
+     "paper_inv": 0.37,
+     "rew_real": 1.49,
+     "real_inv_mid": -9.7,
+     "real_fills": 7
+    },
+    {
+     "market": "Will Carnell Tate win the 2026 NFL Offensive Rookie of the Year award for the 2026-27 NFL season?",
+     "paper_rew": 0.38,
+     "paper_inv": -1.65,
+     "rew_real": 0.18,
+     "real_inv_mid": -0.4,
+     "real_fills": 5
+    },
+    {
+     "market": "Will the U.S. invade Iran by June 30, 2027?",
+     "paper_rew": 0.24,
+     "paper_inv": 0.0,
+     "rew_real": 0.24,
+     "real_inv_mid": 0.0,
+     "real_fills": 0
+    },
+    {
+     "market": "Will Anthropic (ANT) Q4 $100K+ customers be above 17,950?",
+     "paper_rew": 0.95,
+     "paper_inv": 0.0,
+     "rew_real": 0.95,
+     "real_inv_mid": 0.0,
+     "real_fills": 0
+    }
+   ],
+   "best": [
+    {
+     "market": "Will the U.S. invade Iran by June 30, 2027?",
+     "paper_rew": 0.24,
+     "paper_inv": 0.0,
+     "rew_real": 0.24,
+     "real_inv_mid": 0.0,
+     "real_fills": 0
+    },
+    {
+     "market": "Will Anthropic (ANT) Q4 $100K+ customers be above 17,950?",
+     "paper_rew": 0.95,
+     "paper_inv": 0.0,
+     "rew_real": 0.95,
+     "real_inv_mid": 0.0,
+     "real_fills": 0
+    },
+    {
+     "market": "Will the total domestic gross for \"The Hunger Games: Sunrise on the Reaping\" be between $300M and $320M by December 31?",
+     "paper_rew": 8.21,
+     "paper_inv": 3.8,
+     "rew_real": 6.82,
+     "real_inv_mid": -3.49,
+     "real_fills": 15
+    },
+    {
+     "market": "Solana quantum-resistant signature upgrade activated by December 31, 2027?",
+     "paper_rew": 4.53,
+     "paper_inv": 0.15,
+     "rew_real": 4.26,
+     "real_inv_mid": 0.4,
+     "real_fills": 8
+    },
+    {
+     "market": "Israel military action against Syria by January 31, 2027?",
+     "paper_rew": 25.65,
+     "paper_inv": -4.25,
+     "rew_real": 19.4,
+     "real_inv_mid": -3.76,
+     "real_fills": 7
+    }
+   ]
+  },
+  {
+   "test": "pause $1000",
+   "wall_days": 2.1,
+   "obs_days": 0.93,
+   "markets": 44,
+   "paper_reward": 108.94,
+   "paper_inv": -86.48,
+   "paper_net": 22.46,
+   "paper_fills": 261,
+   "replicaA_inv_bid": -123.51,
+   "replicaA_fills": 293,
+   "real_reward": 121.72,
+   "real_inv_bid": -84.2,
+   "real_inv_mid": -48.99,
+   "real_fills": 137,
+   "real_net_bid": 37.52,
+   "real_net_mid": 72.73,
+   "b247_reward_day": 107.0,
+   "b247_inv_mid_day": 2.42,
+   "b247_fills": 188,
+   "b247_net_mid_day": 109.42,
+   "worst": [
+    {
+     "market": "Will Alysa Liu be TIME's Athlete of the Year for 2026?",
+     "paper_rew": 0.03,
+     "paper_inv": 2.53,
+     "rew_real": 0.03,
+     "real_inv_mid": -26.94,
+     "real_fills": 4
+    },
+    {
+     "market": "Next Muse Spark (1.4+) released by December 31, 2026?",
+     "paper_rew": 1.09,
+     "paper_inv": 3.59,
+     "rew_real": 0.72,
+     "real_inv_mid": -7.79,
+     "real_fills": 4
+    },
+    {
+     "market": "Will Partit dels Socialistes de Catalunya (PSC) win the Barcelona city council election?",
+     "paper_rew": 3.46,
+     "paper_inv": 0.37,
+     "rew_real": 2.06,
+     "real_inv_mid": -5.9,
+     "real_fills": 5
+    },
+    {
+     "market": "Scott Bessent publicly testifies before Congress by January 31?",
+     "paper_rew": 0.67,
+     "paper_inv": -0.2,
+     "rew_real": 0.69,
+     "real_inv_mid": -3.4,
+     "real_fills": 2
+    },
+    {
+     "market": "Will another result occur for the next governing coalition of Israel?",
+     "paper_rew": 0.12,
+     "paper_inv": -0.97,
+     "rew_real": 0.23,
+     "real_inv_mid": -2.12,
+     "real_fills": 3
+    }
+   ],
+   "best": [
+    {
+     "market": "Will the Central Bank of Colombia make no change to the monetary policy interest rate at the April meeting?",
+     "paper_rew": 6.11,
+     "paper_inv": -8.84,
+     "rew_real": 6.14,
+     "real_inv_mid": 1.82,
+     "real_fills": 4
+    },
+    {
+     "market": "Will the total domestic gross for \"The Hunger Games: Sunrise on the Reaping\" be between $300M and $320M by December 31?",
+     "paper_rew": 3.54,
+     "paper_inv": 7.47,
+     "rew_real": 4.11,
+     "real_inv_mid": 4.93,
+     "real_fills": 6
+    },
+    {
+     "market": "Will Elon Musk\u2019s net worth be between $900B and $1.00T on December 31, 2026?",
+     "paper_rew": 10.2,
+     "paper_inv": -0.0,
+     "rew_real": 10.15,
+     "real_inv_mid": 0.0,
+     "real_fills": 1
+    },
+    {
+     "market": "Will Emir Zild\u017eovi\u0107 be the next Serbian Minister of Finance?",
+     "paper_rew": 19.55,
+     "paper_inv": 0.61,
+     "rew_real": 20.72,
+     "real_inv_mid": -0.0,
+     "real_fills": 6
+    },
+    {
+     "market": "Israel military action against Syria by January 31, 2027?",
+     "paper_rew": 12.8,
+     "paper_inv": -3.65,
+     "rew_real": 23.25,
+     "real_inv_mid": -1.69,
+     "real_fills": 3
+    }
+   ]
+  },
+  {
+   "test": "pause $200",
+   "wall_days": 2.1,
+   "obs_days": 0.93,
+   "markets": 8,
+   "paper_reward": 24.37,
+   "paper_inv": 5.23,
+   "paper_net": 29.6,
+   "paper_fills": 42,
+   "replicaA_inv_bid": 4.3,
+   "replicaA_fills": 44,
+   "real_reward": 33.96,
+   "real_inv_bid": -38.37,
+   "real_inv_mid": -29.31,
+   "real_fills": 25,
+   "real_net_bid": -4.41,
+   "real_net_mid": 4.65,
+   "b247_reward_day": 29.41,
+   "b247_inv_mid_day": -16.21,
+   "b247_fills": 29,
+   "b247_net_mid_day": 13.21,
+   "worst": [
+    {
+     "market": "Will Alysa Liu be TIME's Athlete of the Year for 2026?",
+     "paper_rew": 0.03,
+     "paper_inv": 2.53,
+     "rew_real": 0.03,
+     "real_inv_mid": -26.94,
+     "real_fills": 4
+    },
+    {
+     "market": "Will Partit dels Socialistes de Catalunya (PSC) win the Barcelona city council election?",
+     "paper_rew": 3.46,
+     "paper_inv": 0.37,
+     "rew_real": 2.06,
+     "real_inv_mid": -5.9,
+     "real_fills": 5
+    },
+    {
+     "market": "Will Carnell Tate win the 2026 NFL Offensive Rookie of the Year award for the 2026-27 NFL season?",
+     "paper_rew": 0.26,
+     "paper_inv": -1.65,
+     "rew_real": 0.22,
+     "real_inv_mid": -0.4,
+     "real_fills": 4
+    },
+    {
+     "market": "Will the U.S. invade Iran by June 30, 2027?",
+     "paper_rew": 0.25,
+     "paper_inv": 0.0,
+     "rew_real": 0.25,
+     "real_inv_mid": 0.0,
+     "real_fills": 0
+    },
+    {
+     "market": "Will Anthropic (ANT) Q4 $100K+ customers be above 17,950?",
+     "paper_rew": 0.95,
+     "paper_inv": 0.0,
+     "rew_real": 0.95,
+     "real_inv_mid": 0.0,
+     "real_fills": 0
+    }
+   ],
+   "best": [
+    {
+     "market": "Will the U.S. invade Iran by June 30, 2027?",
+     "paper_rew": 0.25,
+     "paper_inv": 0.0,
+     "rew_real": 0.25,
+     "real_inv_mid": 0.0,
+     "real_fills": 0
+    },
+    {
+     "market": "Will Anthropic (ANT) Q4 $100K+ customers be above 17,950?",
+     "paper_rew": 0.95,
+     "paper_inv": 0.0,
+     "rew_real": 0.95,
+     "real_inv_mid": 0.0,
+     "real_fills": 0
+    },
+    {
+     "market": "Solana quantum-resistant signature upgrade activated by December 31, 2027?",
+     "paper_rew": 3.08,
+     "paper_inv": 0.15,
+     "rew_real": 3.08,
+     "real_inv_mid": 0.7,
+     "real_fills": 3
+    },
+    {
+     "market": "Will the total domestic gross for \"The Hunger Games: Sunrise on the Reaping\" be between $300M and $320M by December 31?",
+     "paper_rew": 3.54,
+     "paper_inv": 7.47,
+     "rew_real": 4.11,
+     "real_inv_mid": 4.93,
+     "real_fills": 6
+    },
+    {
+     "market": "Israel military action against Syria by January 31, 2027?",
+     "paper_rew": 12.8,
+     "paper_inv": -3.65,
+     "rew_real": 23.25,
+     "real_inv_mid": -1.69,
+     "real_fills": 3
+    }
+   ]
+  },
+  {
+   "test": "young $1000",
+   "wall_days": 2.11,
+   "obs_days": 0.93,
+   "markets": 27,
+   "paper_reward": 136.04,
+   "paper_inv": 44.42,
+   "paper_net": 180.46,
+   "paper_fills": 312,
+   "replicaA_inv_bid": 55.28,
+   "replicaA_fills": 414,
+   "real_reward": 88.71,
+   "real_inv_bid": -76.95,
+   "real_inv_mid": -48.84,
+   "real_fills": 234,
+   "real_net_bid": 11.76,
+   "real_net_mid": 39.87,
+   "b247_reward_day": 98.28,
+   "b247_inv_mid_day": -37.79,
+   "b247_fills": 356,
+   "b247_net_mid_day": 60.5,
+   "worst": [
+    {
+     "market": "Will Marine Le Pen win the most votes in the first round of the 2027 French presidential election from Occitanie?",
+     "paper_rew": 9.43,
+     "paper_inv": -6.57,
+     "rew_real": 7.37,
+     "real_inv_mid": -25.65,
+     "real_fills": 5
+    },
+    {
+     "market": "Will the average Ornn H200 rental price in January 2027 be above $6.00?",
+     "paper_rew": 1.31,
+     "paper_inv": 20.56,
+     "rew_real": 0.67,
+     "real_inv_mid": -7.25,
+     "real_fills": 5
+    },
+    {
+     "market": "Will TIME's Person of the Year for 2026 be a woman?",
+     "paper_rew": 21.51,
+     "paper_inv": -2.07,
+     "rew_real": 8.14,
+     "real_inv_mid": -14.41,
+     "real_fills": 12
+    },
+    {
+     "market": "US x Iran effective ceasefire continues through January 15, 2027?",
+     "paper_rew": 3.43,
+     "paper_inv": 7.85,
+     "rew_real": 1.38,
+     "real_inv_mid": -7.5,
+     "real_fills": 3
+    },
+    {
+     "market": "Will the average Ornn H200 rental price in December 2026 be above $6.25?",
+     "paper_rew": 4.17,
+     "paper_inv": 12.15,
+     "rew_real": 2.17,
+     "real_inv_mid": -7.25,
+     "real_fills": 20
+    }
+   ],
+   "best": [
+    {
+     "market": "Will the Central Bank of Chile make no change to the monetary policy rate at the April meeting?",
+     "paper_rew": 10.36,
+     "paper_inv": 13.79,
+     "rew_real": 6.2,
+     "real_inv_mid": 2.81,
+     "real_fills": 13
+    },
+    {
+     "market": "Will JOLTS Job Openings be at least 8.0M in November?",
+     "paper_rew": 7.1,
+     "paper_inv": 1.4,
+     "rew_real": 4.46,
+     "real_inv_mid": 5.42,
+     "real_fills": 39
+    },
+    {
+     "market": "Howard Lutnick publicly testifies before Congress by December 17?",
+     "paper_rew": 13.48,
+     "paper_inv": -1.78,
+     "rew_real": 11.05,
+     "real_inv_mid": 0.78,
+     "real_fills": 13
+    },
+    {
+     "market": "Will JOLTS Job Openings be between 7.6M and 7.7M in November?",
+     "paper_rew": 4.67,
+     "paper_inv": 1.47,
+     "rew_real": 1.72,
+     "real_inv_mid": 11.32,
+     "real_fills": 31
+    },
+    {
+     "market": "Will the Bank of Russia decrease the key rate by 25 bps at the April meeting?",
+     "paper_rew": 14.15,
+     "paper_inv": 0.0,
+     "rew_real": 14.2,
+     "real_inv_mid": 0.0,
+     "real_fills": 0
+    }
+   ]
+  },
+  {
+   "test": "young $200",
+   "wall_days": 2.11,
+   "obs_days": 0.93,
+   "markets": 1,
+   "paper_reward": 4.91,
+   "paper_inv": -8.35,
+   "paper_net": -3.45,
+   "paper_fills": 4,
+   "replicaA_inv_bid": -8.35,
+   "replicaA_fills": 4,
+   "real_reward": 3.69,
+   "real_inv_bid": -6.0,
+   "real_inv_mid": -3.0,
+   "real_fills": 3,
+   "real_net_bid": -2.31,
+   "real_net_mid": 0.69,
+   "b247_reward_day": 3.7,
+   "b247_inv_mid_day": -14.71,
+   "b247_fills": 4,
+   "b247_net_mid_day": -11.01,
+   "worst": [
+    {
+     "market": "Will NVIDIA (NVDA) get a credit rating downgrade before 2028?",
+     "paper_rew": 4.91,
+     "paper_inv": -8.35,
+     "rew_real": 3.69,
+     "real_inv_mid": -3.0,
+     "real_fills": 3
+    }
+   ],
+   "best": [
+    {
+     "market": "Will NVIDIA (NVDA) get a credit rating downgrade before 2028?",
+     "paper_rew": 4.91,
+     "paper_inv": -8.35,
+     "rew_real": 3.69,
+     "real_inv_mid": -3.0,
+     "real_fills": 3
+    }
+   ]
+  },
+  {
+   "test": "ns $4000",
+   "wall_days": 2.11,
+   "obs_days": 0.95,
+   "markets": 40,
+   "paper_reward": 93.98,
+   "paper_inv": -29.27,
+   "paper_net": 64.71,
+   "paper_fills": 59,
+   "replicaA_inv_bid": -36.55,
+   "replicaA_fills": 60,
+   "real_reward": 83.84,
+   "real_inv_bid": -365.65,
+   "real_inv_mid": -96.13,
+   "real_fills": 84,
+   "real_net_bid": -281.81,
+   "real_net_mid": -12.29,
+   "b247_reward_day": 82.59,
+   "b247_inv_mid_day": -56.16,
+   "b247_fills": 145,
+   "b247_net_mid_day": 26.42,
+   "worst": [
+    {
+     "market": "Will Calvin Ridley have 224.5+ receiving yards in the 2026-27 NFL regular season?",
+     "paper_rew": 2.62,
+     "paper_inv": 0.0,
+     "rew_real": 1.09,
+     "real_inv_mid": -106.3,
+     "real_fills": 3
+    },
+    {
+     "market": "Will Davante Adams have 7.5+ receiving touchdowns in the 2026-27 NFL regular season?",
+     "paper_rew": 0.71,
+     "paper_inv": 0.0,
+     "rew_real": 0.71,
+     "real_inv_mid": -15.0,
+     "real_fills": 3
+    },
+    {
+     "market": "Will Kenneth Walker III have 1,324.5+ rushing yards in the 2026-27 NFL regular season?",
+     "paper_rew": 1.88,
+     "paper_inv": 0.0,
+     "rew_real": 1.59,
+     "real_inv_mid": -13.5,
+     "real_fills": 3
+    },
+    {
+     "market": "Will Victor Wembanyama win the 2026 NBA Cup MVP?",
+     "paper_rew": 2.26,
+     "paper_inv": 0.4,
+     "rew_real": 2.12,
+     "real_inv_mid": -10.0,
+     "real_fills": 4
+    },
+    {
+     "market": "Will Justin Herbert have 3,099.5+ passing yards in the 2026-27 NFL regular season?",
+     "paper_rew": 1.52,
+     "paper_inv": 0.0,
+     "rew_real": 1.49,
+     "real_inv_mid": -5.0,
+     "real_fills": 2
+    }
+   ],
+   "best": [
+    {
+     "market": "Will Joe Burrow finish the 2026-27 NFL regular season with the most passing touchdowns?",
+     "paper_rew": 7.45,
+     "paper_inv": 0.0,
+     "rew_real": 4.27,
+     "real_inv_mid": 2.0,
+     "real_fills": 8
+    },
+    {
+     "market": "Will CeeDee Lamb finish the 2026-27 NFL regular season with the most receptions?",
+     "paper_rew": 9.31,
+     "paper_inv": -4.68,
+     "rew_real": 8.6,
+     "real_inv_mid": -1.94,
+     "real_fills": 7
+    },
+    {
+     "market": "Will Tee Higgins have 8.5+ receiving touchdowns in the 2026-27 NFL regular season?",
+     "paper_rew": 2.17,
+     "paper_inv": 0.0,
+     "rew_real": 1.23,
+     "real_inv_mid": 6.5,
+     "real_fills": 3
+    },
+    {
+     "market": "Will George Pickens have 10+ receiving touchdowns in the 2026-27 NFL regular season?",
+     "paper_rew": 0.67,
+     "paper_inv": -0.42,
+     "rew_real": 0.67,
+     "real_inv_mid": 23.0,
+     "real_fills": 2
+    },
+    {
+     "market": "Will Kenneth Walker III have 11.5+ rushing touchdowns in the 2026-27 NFL regular season?",
+     "paper_rew": 3.0,
+     "paper_inv": -10.45,
+     "rew_real": 2.38,
+     "real_inv_mid": 22.95,
+     "real_fills": 6
+    }
+   ]
+  },
+  {
+   "test": "dyn $200",
+   "wall_days": 0.89,
+   "obs_days": 0.38,
+   "markets": 154,
+   "paper_reward": 44.51,
+   "paper_inv": -13.8,
+   "paper_net": 30.71,
+   "paper_fills": 0,
+   "replicaA_inv_bid": -64.23,
+   "replicaA_fills": 178,
+   "real_reward": 44.25,
+   "real_inv_bid": -110.76,
+   "real_inv_mid": -108.56,
+   "real_fills": 103,
+   "real_net_bid": -66.51,
+   "real_net_mid": -64.31,
+   "b247_reward_day": 91.96,
+   "b247_inv_mid_day": -198.87,
+   "b247_fills": 172,
+   "b247_net_mid_day": -106.91,
+   "worst": [
+    {
+     "market": "Will a single person become TIME's 2026 Person of the Year?",
+     "paper_rew": 1.27,
+     "paper_inv": 0.0,
+     "rew_real": 1.18,
+     "real_inv_mid": -8.45,
+     "real_fills": 5
+    },
+    {
+     "market": "Will Marine Le Pen win the most votes in the first round of the 2027 French presidential e",
+     "paper_rew": 0.06,
+     "paper_inv": 0.0,
+     "rew_real": 0.14,
+     "real_inv_mid": -6.9,
+     "real_fills": 1
+    },
+    {
+     "market": "Will Connor Storrie be named People's Sexiest Man Alive in 2027?",
+     "paper_rew": 0.16,
+     "paper_inv": 0.0,
+     "rew_real": 0.03,
+     "real_inv_mid": -5.2,
+     "real_fills": 1
+    },
+    {
+     "market": "Will Greg Abel be TIME's CEO of the Year for 2026?",
+     "paper_rew": 0.15,
+     "paper_inv": 0.0,
+     "rew_real": 0.17,
+     "real_inv_mid": -5.11,
+     "real_fills": 2
+    },
+    {
+     "market": "Will \"Godzilla x Kong: Supernova\" Opening Weekend Box Office be between 60m and 70m?",
+     "paper_rew": 0.25,
+     "paper_inv": 0.0,
+     "rew_real": 0.23,
+     "real_inv_mid": -4.3,
+     "real_fills": 1
+    }
+   ],
+   "best": [
+    {
+     "market": "Will Costco (COST) Q1 membership fees be above $1,420M?",
+     "paper_rew": 1.23,
+     "paper_inv": 0.0,
+     "rew_real": 0.83,
+     "real_inv_mid": 0.2,
+     "real_fills": 2
+    },
+    {
+     "market": "Will AMI Labs be acquired or acquihired before 2028?",
+     "paper_rew": 0.84,
+     "paper_inv": 0.0,
+     "rew_real": 1.09,
+     "real_inv_mid": 0.0,
+     "real_fills": 0
+    },
+    {
+     "market": "Will the Central Bank of Colombia make no change to the monetary policy interest rate at t",
+     "paper_rew": 2.32,
+     "paper_inv": 0.0,
+     "rew_real": 2.31,
+     "real_inv_mid": -0.6,
+     "real_fills": 1
+    },
+    {
+     "market": "Will Google acquire or acquihire an AI lab before 2028?",
+     "paper_rew": 0.44,
+     "paper_inv": 0.0,
+     "rew_real": 1.13,
+     "real_inv_mid": 0.9,
+     "real_fills": 1
+    },
+    {
+     "market": "Will TIME's Person of the Year for 2026 be a woman?",
+     "paper_rew": 0.52,
+     "paper_inv": 0.0,
+     "rew_real": 1.07,
+     "real_inv_mid": 1.79,
+     "real_fills": 2
+    }
+   ]
+  },
+  {
+   "test": "dyn $1000",
+   "wall_days": 0.89,
+   "obs_days": 0.38,
+   "markets": 336,
+   "paper_reward": 125.1,
+   "paper_inv": 58.49,
+   "paper_net": 183.59,
+   "paper_fills": 0,
+   "replicaA_inv_bid": -284.43,
+   "replicaA_fills": 549,
+   "real_reward": 138.72,
+   "real_inv_bid": -376.26,
+   "real_inv_mid": -351.72,
+   "real_fills": 268,
+   "real_net_bid": -237.54,
+   "real_net_mid": -212.99,
+   "b247_reward_day": 311.01,
+   "b247_inv_mid_day": -617.36,
+   "b247_fills": 428,
+   "b247_net_mid_day": -306.35,
+   "worst": [
+    {
+     "market": "Will James Talarico be TIME Person of the Year 2026?",
+     "paper_rew": 2.36,
+     "paper_inv": 0.0,
+     "rew_real": 6.89,
+     "real_inv_mid": -36.86,
+     "real_fills": 9
+    },
+    {
+     "market": "Will Jugoslav Ga\u0161i\u0107 be the next Prime Minister of Serbia?",
+     "paper_rew": 3.93,
+     "paper_inv": 0.0,
+     "rew_real": 5.4,
+     "real_inv_mid": -19.98,
+     "real_fills": 7
+    },
+    {
+     "market": "OpenAI's Broadcom chip serves a public model before 2028?",
+     "paper_rew": 0.99,
+     "paper_inv": 0.0,
+     "rew_real": 0.73,
+     "real_inv_mid": -10.5,
+     "real_fills": 4
+    },
+    {
+     "market": "Will Annie Andrews be TIME Person of the Year 2026?",
+     "paper_rew": 1.6,
+     "paper_inv": 0.0,
+     "rew_real": 1.36,
+     "real_inv_mid": -9.97,
+     "real_fills": 3
+    },
+    {
+     "market": "Will a single person become TIME's 2026 Person of the Year?",
+     "paper_rew": 1.14,
+     "paper_inv": 0.0,
+     "rew_real": 1.13,
+     "real_inv_mid": -9.44,
+     "real_fills": 6
+    }
+   ],
+   "best": [
+    {
+     "market": "Will Google acquire or acquihire an AI lab before 2028?",
+     "paper_rew": 0.6,
+     "paper_inv": 0.0,
+     "rew_real": 1.19,
+     "real_inv_mid": 0.7,
+     "real_fills": 2
+    },
+    {
+     "market": "Will GPT Astra 6.3+ debut at a score of at least 1410 by June 30, 2027?",
+     "paper_rew": 1.96,
+     "paper_inv": 0.0,
+     "rew_real": 2.29,
+     "real_inv_mid": 0.0,
+     "real_fills": 0
+    },
+    {
+     "market": "Taylor Swift pregnant before 2027?",
+     "paper_rew": 0.3,
+     "paper_inv": 0.0,
+     "rew_real": 0.43,
+     "real_inv_mid": 4.25,
+     "real_fills": 2
+    },
+    {
+     "market": "Will Anthropic (ANT) Q1 revenue be above $25B?",
+     "paper_rew": 4.92,
+     "paper_inv": 0.0,
+     "rew_real": 5.16,
+     "real_inv_mid": -0.03,
+     "real_fills": 1
+    },
+    {
+     "market": "Will TIME's Person of the Year for 2026 be a woman?",
+     "paper_rew": 0.42,
+     "paper_inv": 0.0,
+     "rew_real": 0.73,
+     "real_inv_mid": 4.45,
+     "real_fills": 4
+    }
+   ]
+  }
+ ]
+}

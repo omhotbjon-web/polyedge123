@@ -1,0 +1,26 @@
+candidates 150
+simulated 150
+
+NO selection, D=0.02, all 150 mkts, window B (30d): rewards $8880  inventory $-5041  capital $5949
+
+Budget $200: 6 markets chosen on window A (sport 0, non-sport 6), capital $147
+  window A (in-sample):  net $+1395 / 30d
+  window B (out-of-sample): rewards(est) $1395  inventory $-255  net $+1139 / 30d  = $+37.97/day, +774.9% per month on capital
+  if real rewards are only 50% of estimate: net $+442 / 30d
+                                                                        q    dA   N   cap    netA    rewB    invB    netB
+0  Will Partit dels Socialistes de Catalunya (PSC) win the Barcelona city  0.01  20  19.6  291.94  291.94   -0.43  291.51
+2                  Will Alysa Liu be TIME's Athlete of the Year for 2026?  0.01  20  19.6  205.87  205.87   -7.69  198.18
+3  Will the total domestic gross for "The Hunger Games: Sunrise on the Re  0.01  50  49.0  448.95  448.95 -246.84  202.11
+4               Israel military action against Syria by January 31, 2027?  0.01  20  19.6  158.62  158.62    0.10  158.72
+5  Solana quantum-resistant signature upgrade activated by December 31, 2  0.01  20  19.6  152.59  152.59   -0.59  152.00
+7               Will Anthropic (ANT) Q4 $100K+ customers be above 17,950?  0.01  20  19.6  136.53  136.53    0.00  136.53
+
+Budget $1000: 38 markets chosen on window A (sport 2, non-sport 36), capital $853
+  window A (in-sample):  net $+4938 / 30d
+  window B (out-of-sample): rewards(est) $5537  inventory $-1425  net $+4112 / 30d  = $+137.06/day, +482.3% per month on capital
+  if real rewards are only 50% of estimate: net $+1343 / 30d
+
+Budget $4000: 128 markets chosen on window A (sport 2, non-sport 126), capital $3910
+  window A (in-sample):  net $+11882 / 30d
+  window B (out-of-sample): rewards(est) $12480  inventory $-5404  net $+7076 / 30d  = $+235.86/day, +181.0% per month on capital
+  if real rewards are only 50% of estimate: net $+836 / 30d
