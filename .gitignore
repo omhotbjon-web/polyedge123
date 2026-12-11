@@ -6,3 +6,4 @@ __pycache__/
 vm/payload.tgz
 vm/polyedge_vm.tar.gz
 vm/bootstrap.tgz
+dash/data.json
