@@ -566,3 +566,66 @@ v14rot count 44 total cap 993.6 | v14rotsafe count 38 | overlap with v12 9 | v12
 2026-12-11 20:01:34 selection done, sleeping until 2026-12-12T00:20:00+00:00
 2026-12-11 20:33:23 selection already done at 2026-12-11T07:16:44.619044+00:00 (after 2026-12-11T00:20:00+00:00), skipping
 2026-12-11 20:33:23 selection done, sleeping until 2026-12-12T00:20:00+00:00
+start 300
+info done 8
+fetched 25 11 s
+fetched 50 15 s
+fetched 75 18 s
+fetched 100 22 s
+fetched 125 25 s
+fetched 150 28 s
+fetched 175 32 s
+fetched 200 35 s
+fetched 225 39 s
+fetched 250 43 s
+fetched 275 46 s
+fetched 300 50 s
+300 candidates, data in 52s
+/home/user/polyedge/rw/v14_rot.py:23: RuntimeWarning: Mean of empty slice
+  move=float(abs(np.nanmean(cw[-30:]) - np.nanmean(cw[:30]))), rng=float(np.nanmax(cw) - np.nanmin(cw)))
+skipped (>=39000 trades): 0
+271 markets simulated, 4974 rows in 56s
+  Will FUT Esports make a CS2 roster change before IEM Kraków  kept=no score%=n/a rew=n/a inv=n/a hf2bad=no
+  Will BetBoom make a CS2 roster change before IEM Kraków 2027 kept=yes score%=0.39 rew=0.07 inv=0.60 hf2bad=no
+  Will a Meta AI model reach 1550 Overall Arena Score by Decem kept=no score%=n/a rew=n/a inv=n/a hf2bad=no
+  Tanker or bulk carrier struck in the Black Sea by December 3 kept=no score%=n/a rew=n/a inv=n/a hf2bad=no
+  OpenAI's Broadcom chip serves a public model before 2028?    kept=no score%=n/a rew=n/a inv=n/a hf2bad=yes
+  Will the Ethereum Volatility Index dip to 55 by December 31? kept=no score%=n/a rew=n/a inv=n/a hf2bad=yes
+  Will NVIDIA guide Q1 FY2028 revenue above $157.5B?           kept=no score%=n/a rew=n/a inv=n/a hf2bad=no
+  Will a Brainpool curve be broken by June 30, 2027?           kept=no score%=n/a rew=n/a inv=n/a hf2bad=no
+  Will TSMC guide 2027 capex above $77B?                       kept=no score%=n/a rew=n/a inv=n/a hf2bad=no
+  Will Jean-Luc Mélenchon win the most votes in the first roun kept=no score%=n/a rew=n/a inv=n/a hf2bad=yes
+  Will "Dune: Part Three" + "Avengers: Doomsday" Combined Open kept=no score%=n/a rew=n/a inv=n/a hf2bad=no
+  Will the Central Bank of Colombia decrease the monetary poli kept=no score%=n/a rew=n/a inv=n/a hf2bad=no
+  Will the Central Bank of Colombia decrease the monetary poli kept=no score%=n/a rew=n/a inv=n/a hf2bad=yes
+  Taylor Swift pregnant by June 30, 2027?                      kept=yes score%=5.94 rew=1.09 inv=0.48 hf2bad=no
+  Russia x Ukraine prisoner exchange by December 15, 2026?     kept=no score%=n/a rew=n/a inv=n/a hf2bad=yes
+  Will there be 4 or more North Korea tests in December 2026?  kept=no score%=n/a rew=n/a inv=n/a hf2bad=no
+  Will Derrick Henry have 16.5+ rushing touchdowns in the 2026 kept=no score%=n/a rew=n/a inv=n/a hf2bad=yes
+  GenLayer FDV above $100M one day after launch?               kept=no score%=n/a rew=n/a inv=n/a hf2bad=no
+  Will Bijan Robinson have 574.5+ receiving yards in the 2026- kept=no score%=n/a rew=n/a inv=n/a hf2bad=yes
+  Will Jordan Mason have 649.5+ rushing yards in the 2026-27 N kept=no score%=n/a rew=n/a inv=n/a hf2bad=no
+  Will Hyperliquid dip to $50 by December 31, 2026?            kept=yes score%=3.78 rew=0.83 inv=-0.13 hf2bad=no
+  Will Kenneth Walker III have 1,324.5+ rushing yards in the 2 kept=no score%=n/a rew=n/a inv=n/a hf2bad=yes
+  Will Jayden Daniels have 15.5+ passing touchdowns in the 202 kept=no score%=n/a rew=n/a inv=n/a hf2bad=no
+  Le Pen endorses non-Bardella PM by April 17, 2027?           kept=no score%=n/a rew=n/a inv=n/a hf2bad=no
+  Harris's Democratic nomination odds hit 10% by December 31?  kept=yes score%=2.31 rew=0.42 inv=0.13 hf2bad=no
+  Will 3jane launch a token by June 30, 2027?                  kept=no score%=n/a rew=n/a inv=n/a hf2bad=yes
+  Will Daylight launch a token by December 31, 2027?           kept=no score%=n/a rew=n/a inv=n/a hf2bad=yes
+  Vance's Republican nomination odds dip to 25% by December 31 kept=no score%=n/a rew=n/a inv=n/a hf2bad=yes
+  Will Romeo Doubs have 4.5+ receiving touchdowns in the 2026- kept=no score%=n/a rew=n/a inv=n/a hf2bad=no
+  Will Turkey rejoin the F-35 program by June 30, 2027?        kept=no score%=n/a rew=n/a inv=n/a hf2bad=no
+  Newsom's Democratic nomination odds dip to 10% by December 3 kept=no score%=n/a rew=n/a inv=n/a hf2bad=yes
+  Will DeVonta Smith have 7.5+ receiving touchdowns in the 202 kept=no score%=n/a rew=n/a inv=n/a hf2bad=no
+  Will Russia enter Oleksiievo-Druzhkivka by December 31?      kept=no score%=n/a rew=n/a inv=n/a hf2bad=yes
+  Will Hyperliquid hit $100 by December 31, 2027?              kept=no score%=n/a rew=n/a inv=n/a hf2bad=no
+  Will Trump veto a bill by February 1, 2027?                  kept=no score%=n/a rew=n/a inv=n/a hf2bad=no
+  Will Amon-Ra St. Brown have 10+ receiving touchdowns in the  kept=yes score%=9.21 rew=2.35 inv=-0.65 hf2bad=no
+  Will Anthropic's valuation hit (HIGH) $1.75T by December 31? kept=yes score%=6.66 rew=16.45 inv=-10.33 hf2bad=no
+  Will Trump speak to Ahmed al-Sharaa by December 31?          kept=no score%=n/a rew=n/a inv=n/a hf2bad=no
+  Will Jugoslav Gašić be the next Prime Minister of Serbia?    kept=no score%=n/a rew=n/a inv=n/a hf2bad=no
+  Will Iran target Kuwait by December 31, 2026?                kept=no score%=n/a rew=n/a inv=n/a hf2bad=yes
+  Will Tom Homan leave the Trump administration before 2028?   kept=no score%=n/a rew=n/a inv=n/a hf2bad=yes
+  Will Anthropic announce a Millennium Prize solution by Decem kept=no score%=n/a rew=n/a inv=n/a hf2bad=no
+v14rot count 47 total cap 993.6 | v14rotsafe count 38 | overlap with v12 6 | v12 dropped 36 | new added 41 | hf2 bad 32 | v17 count 11 cap 202.4
+2026-12-12 00:20:58 selection done, sleeping until 2026-12-13T00:20:00+00:00
