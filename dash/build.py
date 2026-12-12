@@ -166,10 +166,8 @@ def build_paper():
             if not L and skip_empty: continue
             add(id_fn(sid), name + name_sfx, 'Likviditetsbelønning', desc_fn(desc), {'Netto': pts, 'Belønning': pts, 'Beholdning': pts}, cap, reward_positions(mk), extra=ex, status='avsluttet' if k in RETIRED else 'aktiv')
 
-    hf_rows('rw/hf.log', '| hf hrs', 'rw/hf_state.json', HF)
     RT_KEYS = {'combo', 'pause', 'young', 'v4', 'v5', 'v5safe', 'v12', 'v12safe', 'v13', 'v13safe', 'v13mg', 'v13cap', 'v13c1', 'v14rot', 'v14rot1', 'v14rotsafe', 'v16', 'v16g1', 'v17'}
-    RT_DESC = "Samme portefølje som i hf, men simulert med Polymarkets sanntids-websocket: ordrebøker og handler i sanntid, boten reagerer innen ~2 s, hver handel matches mot ordreboken nivå for nivå. Startet 10. des 22:11 UTC. Sammenlign med raden uten (sanntid)."
-    hf_rows('rw/hf2.log', '| hf2 hrs', 'rw/hf2_state.json', [r for r in HF if r[1] in RT_KEYS], lambda i: 'rt-' + i[3:], ' (sanntid)', lambda d: RT_DESC, True)
+    hf_rows('rw/hf2.log', '| hf2 hrs', 'rw/hf2_state.json', [r for r in HF if r[1] in RT_KEYS], lambda i: 'rt-' + i[3:], '', lambda d: d, True)
 
     # directional / bet tests
     st = jload('mk/crypto_paper_state.json', {}); L = read_lines('mk/crypto_paper.log')

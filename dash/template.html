@@ -123,7 +123,6 @@ button.link { background: none; border: 0; color: var(--s1); font: inherit; font
   </header>
 
   <div class="controls">
-    <div class="seg" role="group" aria-label="Simulator" id="simSeg"></div>
     <button class="chip" type="button" id="t200" aria-pressed="false">Vis $200-utgaver</button>
     <button class="chip" type="button" id="tBad" aria-pressed="false">Vis ulønnsomme</button>
   </div>
@@ -155,7 +154,7 @@ button.link { background: none; border: 0; color: var(--s1); font: inherit; font
 
   <section id="real"></section>
 
-  <p class="muted small foot">Alle reward-tall er papirtester: simulert bot på ekte ordrebøker og handler, belønning beregnet med Polymarkets formel og et forsiktig anslag på konkurransen. Sanntid = WebSocket, reagerer på 2 s. 15 sek = eldre simulator som poller hvert 15. sekund. Netto = belønning + kontanter + beholdning verdsatt til det den kan selges for nå. Gruppene bygger på backtest + faktisk tap per fylling 11. des, og er ikke en garanti. Tap/andel = −beholdning delt på antall fylte andeler i markedene modellen har nå; grønn når den er innenfor det backtesten tåler. Siden lastes på nytt hvert 10. minutt; GitHub oppdaterer dataene omtrent hver halvtime.</p>
+  <p class="muted small foot">Alle reward-tall er papirtester: simulert bot på ekte ordrebøker og handler, belønning beregnet med Polymarkets formel og et forsiktig anslag på konkurransen. Simulatoren bruker Polymarkets sanntidsstrøm (WebSocket): hver handel matches mot ordreboken nivå for nivå, og boten reagerer innen 2 sekunder. Den eldre 15-sekunders-simulatoren er fjernet 12. des fordi den var for grov. Netto = belønning + kontanter + beholdning verdsatt til det den kan selges for nå. Gruppene bygger på backtest + faktisk tap per fylling 11. des, og er ikke en garanti. Tap/andel = −beholdning delt på antall fylte andeler i markedene modellen har nå; grønn når den er innenfor det backtesten tåler. Siden lastes på nytt hvert 10. minutt; GitHub oppdaterer dataene omtrent hver halvtime.</p>
 </div></div>
 
 <script>
@@ -252,7 +251,6 @@ const NEW = ['v17'];
 // backtest tolerance: extra loss per filled share (cents) a model can absorb before break-even (42-day backtest, 11 Dec). 0 = not profitable in backtest.
 const TOL = { v13: 12.7, v13mg: 6.7, v13cap: 8.9, v13c1: 3.3, v14rot1: 3.2, v12: 2.4, v16: 3.0, v16g1: 3.0, v13safe: 0, v12safe: 0, v5safe: 0, v4safe: 0 };
 const tpfOf = s => { const f = (s.extra || {}).fsh, inv = (s.last || {}).inv; return f > 0 && inv != null ? -inv / f * 100 : null; };
-const other = s => REW.find(x => !simOf(x) && x.key === s.key && is200(x) === is200(s) && x.id !== s.id);
 const cents = v => v == null ? '–' : (v < 0 ? '−' : '') + nb(v, 1) + ' c';
 const GROUPS = [['lovende','Lovende','Tåler tapet vi faktisk ser i simulatorene (backtest 11. des)'],['grense','På grensen','Backtesten er positiv, men marginen mot faktisk tap per fylling er liten'],['ulonnsom','Ulønnsomme i backtest','Taper i backtesten når faktisk tap per fylling regnes med, men ikke åpenbart i live-simulatorene ennå'],['avsluttet','Avsluttet 11. des','Åpenbart ulønnsomme: taper i backtesten og i live-simulatorene. Ikke lenger simulert; tallene er sluttresultatet.']];
 const keyOf = s => { let k = s.id.replace(/^(rw|rt)-/, ''); if (k.endsWith('-200') && k !== 'dyn-200') k = k.slice(0, -4); return k; };
@@ -281,14 +279,6 @@ function visibleGroups() {
 const firstRow = () => { for (const g of visibleGroups()) { if ((g.id === 'ulonnsom' || g.id === 'avsluttet') && !showBad) continue; if (g.rows.length) return g.rows[0].id; } return (REW.find(s => simOf(s)) || P[0] || {}).id; };
 
 function renderControls() {
-  const opts = [['rt', 'Sanntid (2 s)'], ['rw', '15 sek']];
-  $('#simSeg').innerHTML = opts.map(([k, l]) => `<button class="chip" type="button" data-sim="${k}" aria-pressed="${sim === k}">${l}</button>`).join('');
-  $('#simSeg').querySelectorAll('button').forEach(b => b.onclick = () => {
-    const old = P.find(x => x.id === sel); sim = b.dataset.sim;
-    const cp = old && REW.find(x => simOf(x) && x.key === old.key && is200(x) === is200(old));
-    sel = cp ? cp.id : firstRow();
-    renderAll();
-  });
   $('#t200').setAttribute('aria-pressed', show200); $('#tBad').setAttribute('aria-pressed', showBad);
 }
 
@@ -304,7 +294,7 @@ function renderTiles() {
   const ageTxt = ageMin < 90 ? `${Math.round(ageMin)} min siden` : `${(ageMin / 60).toFixed(1).replace('.', ',')} t siden`;
   $('#finding').textContent = `${pos} av ${m.length} aktive modeller i pluss`;
   $('#tiles').innerHTML = [
-    ['Aktive i pluss', `${pos} av ${m.length}`, sim === 'rt' ? 'sanntidssimulatoren' : '15-sek-simulatoren', ''],
+    ['Aktive i pluss', `${pos} av ${m.length}`, 'sanntidssimulatoren', ''],
     ['Beste lovende', best ? susd(best.net) : '–', best ? esc(shortName(best)) : '', best ? cls(best.net) : ''],
     ['Fills totalt', String(fills), `lengste test har gått ${hrs.toFixed(1).replace('.', ',')} t`, ''],
     ['Data', `<span class="dot" style="background:${st[0]}"></span>${st[1]}`, `oppdatert ${ageTxt}`, 'sm'],
@@ -324,8 +314,7 @@ function renderRows() {
   const gs = visibleGroups(), shown = gs.filter(g => (g.id !== 'ulonnsom' && g.id !== 'avsluttet') || showBad);
   const vals = shown.flatMap(g => g.rows).map(s => s.cap ? s.net / s.cap * 100 : 0);
   const scale = Math.max(2, ...vals.map(Math.abs));
-  const oname = sim === 'rt' ? '15 sek' : 'Sanntid';
-  let h = `<div class="mrow mhead muted"><div>Modell</div><div>Utvikling i % av kapital</div><div class="r">Netto</div><div class="r" title="Samme modell i den andre simulatoren">${oname}</div><div class="r">Fills</div><div class="r" title="Lagertap per fylte andel (cent). Negativt = gevinst.">Tap/andel</div><div class="r" title="Hvor mye tap per fylte andel backtesten tåler før null">Tåler</div></div>`;
+  let h = `<div class="mrow mhead muted"><div>Modell</div><div>Utvikling i % av kapital</div><div class="r">Netto</div><div class="r">Belønning</div><div class="r">Fills</div><div class="r" title="Lagertap per fylte andel (cent). Negativt = gevinst.">Tap/andel</div><div class="r" title="Hvor mye tap per fylte andel backtesten tåler før null">Tåler</div></div>`;
   for (const g of gs) {
     if ((g.id === 'ulonnsom' || g.id === 'avsluttet') && !showBad) {
       if (g.rows.length) h += `<div class="ghead muted small"><span>${g.rows.length} ${g.id === 'avsluttet' ? 'avsluttede' : 'ulønnsomme'} modeller skjult</span> <button type="button" class="link" id="showBad">Vis</button></div>`;
@@ -337,7 +326,7 @@ function renderRows() {
       const parts = [ex.hours != null ? `${(+ex.hours).toFixed(1).replace('.', ',')} t` : null, l.n != null ? `${l.n} markeder` : null, s.cap ? `kapital $${s.cap}` : null].filter(Boolean).join(' · ');
       const stale = s.age > 3 * 3600 ? ` · <span style="color:var(--warning)">stille</span>` : '';
       const badge = NEW.includes(s.key) ? ` <span class="pill">ny</span>` : '';
-      const o = other(s), tpf = tpfOf(s), tol = TOL[s.key];
+      const tpf = tpfOf(s), tol = TOL[s.key];
       const tolTxt = tol == null ? '–' : tol <= 0 ? '≤ 0' : nb(tol, 1) + ' c';
       const okc = tol == null || tpf == null ? '' : (tol > 0 && tpf <= tol ? 'ok' : 'bad');
       const okw = okc === 'ok' ? ' (innenfor)' : okc === 'bad' ? ' (over)' : '';
@@ -345,11 +334,11 @@ function renderRows() {
         <div class="c-name"><div class="nm">${esc(shortName(s))}${badge}</div><div class="muted small">${esc(parts)}${stale}</div></div>
         <div class="c-bar">${barCell(v, scale)}</div>
         <div class="c-net num ${cls(s.net)}"><b>${susd(s.net)}</b></div>
-        <div class="c-oth num muted ${o ? cls(o.net) : ''}">${o ? susd(o.net) : '–'}</div>
+        <div class="c-oth num">${usd(l.rew)}</div>
         <div class="c-fills num">${l.fills ?? 0}</div>
         <div class="c-tpf num ${okc}">${cents(tpf)}</div>
         <div class="c-tol num muted">${tolTxt}</div>
-        <div class="c-mini muted small">${oname} ${o ? susd(o.net) : '–'} · ${l.fills ?? 0} fills · tap/andel <span class="${okc}">${cents(tpf)}</span>, tåler ${tolTxt}${okw}</div></div>`;
+        <div class="c-mini muted small">Belønning ${usd(l.rew)} · ${l.fills ?? 0} fills · tap/andel <span class="${okc}">${cents(tpf)}</span>, tåler ${tolTxt}${okw}</div></div>`;
     }
   }
   $('#models').innerHTML = h;
@@ -415,7 +404,7 @@ function renderCompare() {
   ];
   lineChart($('#cmpChart'), ser, { height: innerWidth < 640 ? 240 : 300 });
   $('#cmpNote').textContent = (t0 != null ? `Alle fremhevede er satt til $0 ved ${fmtT(t0)}, da den sist startede av dem begynte. ` : 'Hver linje starter på $0 da modellen startet. ')
-    + `Viser ${sim === 'rt' ? 'sanntidssimulatoren' : '15-sek-simulatoren'}. Rette strekk er perioder uten data.`;
+    + `Rette strekk er perioder uten data.`;
 }
 $('#cmpAlign').onclick = () => { cmpAlign = !cmpAlign; renderCompare(); };
 function renderAll() { renderControls(); renderTiles(); renderCompare(); renderRows(); renderBets(); detail(); }
