@@ -68,7 +68,8 @@ def reward_series(lines, start, label_rx):
     pts = []
     for t, m in stamp(lines, start, rx):
         n, cap, exp, rew, inv, fills, net = m.groups()
-        pts.append(dict(t=t, n=int(n), cap=f(cap), exp=f(exp) if exp else None, rew=f(rew), inv=f(inv), fills=int(fills), net=f(net)))
+        ob = re.search(r' obs ([\d.]+)h', m.string)
+        pts.append(dict(t=t, n=int(n), cap=f(cap), exp=f(exp) if exp else None, rew=f(rew), inv=f(inv), fills=int(fills), net=f(net), obs=f(ob.group(1)) if ob else None))
     return pts
 
 
@@ -202,6 +203,10 @@ def build_paper():
             ex['fsh'] = round(sum((x.get('fills') or 0) * (x.get('N') or 0) for x in mk.values()), 1)
             fr, md = inv_marks(mk); cl = 0.0 if sub else (pf.get('closed_pnl') or 0.0)
             ex['inv_fair'] = round(cl + fr, 2); ex['inv_mid'] = round(cl + md, 2)
+            ex['inv_cost'] = round(sum((x.get('c0') or 0) + (x.get('c1') or 0) for x in mk.values() if not x.get('resolved')), 2)
+            ex['inv_sh'] = round(sum((x.get('inv0') or 0) + (x.get('inv1') or 0) for x in mk.values() if not x.get('resolved')), 1)
+            ob = [p['obs'] for p in pts if p.get('obs') is not None]
+            ex['obs_h'] = round(ob[-1] - ob[0], 2) if len(ob) >= 2 else None
             if not L and skip_empty: continue
             add(id_fn(sid), name + name_sfx, 'Likviditetsbelønning', desc_fn(desc), {'Netto': pts, 'Belønning': pts, 'Beholdning': pts}, cap, reward_positions(mk), extra=ex, status='avsluttet' if k in RETIRED else 'aktiv')
 
