@@ -316,3 +316,6 @@
 17:07 | hit NO: 48 bets, 2 settled, pnl $-20.00, model EV $+57.12 | above NO: 16 bets, 5 settled, pnl $+19.91, model EV $+12.99 | above YES: 34 bets, 4 settled, pnl $+5.74, model EV $+32.48
 17:22 ENTER above YES 0.690 model 0.745 Will the price of Bitcoin be above $46,000 on December 18?
 17:22 | hit NO: 48 bets, 2 settled, pnl $-20.00, model EV $+57.12 | above NO: 16 bets, 5 settled, pnl $+19.91, model EV $+12.99 | above YES: 35 bets, 4 settled, pnl $+5.74, model EV $+33.24
+17:38 ENTER above YES 0.693 model 0.753 Will the price of Ethereum be above $1,400 on December 18?
+17:38 | hit NO: 48 bets, 2 settled, pnl $-20.00, model EV $+57.12 | above NO: 16 bets, 5 settled, pnl $+19.91, model EV $+12.99 | above YES: 36 bets, 4 settled, pnl $+5.74, model EV $+34.07
+17:54 | hit NO: 48 bets, 2 settled, pnl $-20.00, model EV $+57.12 | above NO: 16 bets, 6 settled, pnl $+22.70, model EV $+12.99 | above YES: 36 bets, 4 settled, pnl $+5.74, model EV $+34.07
