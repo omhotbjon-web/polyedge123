@@ -104,6 +104,43 @@ def bet_positions(pos, side=''):
     return rows
 
 
+def fair_w(spr):
+    """weight on the spread above the bid: 0.5 (= mid) when the spread is <= 2 c, sliding linearly to 0.2 at >= 30 c,
+    so the wider the spread, the more pessimistic the value."""
+    if spr <= 0.02: return 0.5
+    if spr >= 0.30: return 0.2
+    return 0.5 - 0.3 * (spr - 0.02) / 0.28
+
+
+def fair_px(x, k):
+    """fair value of one token-k share: bid + w(spread) x (ask - bid); ask_k = 1 - best bid of the other token."""
+    b = x.get('b%d' % k) or []; o = x.get('b%d' % (1 - k)) or []
+    bid = b[0][0] if b else None; ask = 1 - o[0][0] if o else None
+    if bid is None and ask is None: return None
+    if bid is None: return ask * 0.5
+    if ask is None: return bid
+    if ask < bid: return (ask + bid) / 2
+    return bid + fair_w(ask - bid) * (ask - bid)
+
+
+def inv_marks(mk):
+    """(fair, mid) value of the open inventory + cash of the given markets"""
+    fair = mid = 0.0
+    for x in mk.values():
+        m = x.get('mid') if x.get('mid') is not None else 0.5
+        vm = x.get('cash', 0) + x.get('inv0', 0) * m + x.get('inv1', 0) * (1 - m)
+        mid += vm
+        if x.get('resolved'): fair += vm; continue
+        v = x.get('cash', 0)
+        for k in (0, 1):
+            q = x.get('inv%d' % k, 0)
+            if q:
+                p = fair_px(x, k)
+                v += q * (p if p is not None else (m if k == 0 else 1 - m))
+        fair += v
+    return fair, mid
+
+
 RETIRED = {'ns', 'combo', 'pause', 'young', 'dyn200', 'dyn1000', 'v3all', 'v3sel', 'v3sel2', 'v4', 'v5', 'v5night', 'v14rot', 'v14rotsafe'}
 def build_paper():
     S = []
@@ -163,6 +200,8 @@ def build_paper():
                 if m: ex = dict(qfills=int(m.group(1)), wfills=int(m.group(2)), xfills=int(m.group(3)), peak=None if sub else float(m.group(4)), hours=float(m.group(5)))
             if not sub: ex['closed'] = pf.get('n_closed')
             ex['fsh'] = round(sum((x.get('fills') or 0) * (x.get('N') or 0) for x in mk.values()), 1)
+            fr, md = inv_marks(mk); cl = 0.0 if sub else (pf.get('closed_pnl') or 0.0)
+            ex['inv_fair'] = round(cl + fr, 2); ex['inv_mid'] = round(cl + md, 2)
             if not L and skip_empty: continue
             add(id_fn(sid), name + name_sfx, 'Likviditetsbelønning', desc_fn(desc), {'Netto': pts, 'Belønning': pts, 'Beholdning': pts}, cap, reward_positions(mk), extra=ex, status='avsluttet' if k in RETIRED else 'aktiv')
 
